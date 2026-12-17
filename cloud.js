@@ -1,7 +1,8 @@
 let cloud=null,account=null,busy=false, timer=null, message='尚未登入', generation=0;
 const cfg=window.COLLECTION_CONFIG||{}, localKey='linkPocketV1';
 const clone=x=>JSON.parse(JSON.stringify(x));
-const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const normalize=x=>Array.isArray(x)?x.map(normalize):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalize(x[k])])):x;
+const equal=(a,b)=>JSON.stringify(normalize(a))===JSON.stringify(normalize(b));
 const valid=x=>x&&Array.isArray(x.items)&&Array.isArray(x.cats);
 function metaKey(){return 'linkPocketV3:'+account.id}
 function readMeta(){try{return JSON.parse(localStorage.getItem(metaKey()))}catch{return null}}
