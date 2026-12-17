@@ -1,1 +1,4 @@
-window.COLLECTION_CONFIG={url:'',key:''}; // Supabase project URL and publishable/anon key only. Never service_role.
+window.COLLECTION_CONFIG = {
+  url: 'https://bbdmtwrspcchexruryzz.supabase.co',
+  key: 'sb_publishable_aTJvNbQ7vhaeGTHEMDT-bw_rlbsLQsS'
+};
