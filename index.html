@@ -142,6 +142,67 @@ button.back93{min-width:36px;min-height:44px;text-align:left}
 .couple-entry10:focus-visible,.couple-row10:focus-visible,.couple-gear10:focus-visible{outline:2px solid #b88a76;outline-offset:2px}
 .couple-map10{min-height:310px}
 
+/* V10.1: simpler relationship card and a dedicated place picker. */
+.couple-count10{padding:20px 15px;gap:9px}
+.couple-count10 .couple-together11{font-size:16px;color:#876858;max-width:100%;overflow-wrap:anywhere}
+.couple-count10 .couple-days10{margin:0 0 2px}
+.couple-count10 .couple-date11{color:#90796c;font-size:13px}
+.couple-count10.couple-empty11{padding:18px 14px;margin-bottom:12px}
+.couple-empty11 .add94{width:100%;min-height:46px}
+.couple-country11{font-size:20px;flex:0 0 29px;line-height:1;text-align:center}
+.couple-places11{margin-top:12px}
+.couple-places11 .couple-row10{min-height:56px}
+#couplePickerMap11{height:clamp(210px,35svh,290px);min-height:200px;border-radius:12px;isolation:isolate;z-index:0;background:#e8e5df;overflow:hidden}
+#couplePickerMap11 .bright-status89{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:700;background:#fff9f3ed;color:#70574e;padding:6px 9px;border-radius:7px;font-size:12px;pointer-events:none;text-align:center}
+#couplePickerMap11 .leaflet-control-attribution{font-size:9px}
+.couple-place-form11{gap:13px;padding-bottom:22px}
+.couple-place-form11 .line{gap:8px}
+.couple-place-form11 .search-place11{min-width:0;flex:1}
+.couple-place-form11 .line input{margin:0}
+.couple-place-form11 select{margin-top:5px}
+#coupleOtherCountry11[hidden],#coupleClearPoint11[hidden]{display:none}
+.couple-place-form11 input:focus,.couple-place-form11 select:focus{outline:2px solid #bf9781;outline-offset:1px}
+#coupleResults11:empty{display:none}
+#coupleResults11{max-height:190px;overflow:auto}
+#coupleResults11 button{background:white;border:1px solid #eadbd2}
+.couple-place-status11{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;min-height:34px}
+.couple-place-status11 .plain{font-size:12px;min-height:32px}
+.couple-place-form11 details{border:0;background:transparent;padding:0;margin:0}
+.couple-place-form11 details summary{padding:6px 0;color:#876858;font-size:14px}
+.couple-place-form11 details label{margin:9px 0}
+.couple-place-form11 .primary84{width:100%;margin:2px 0 0}
+dialog.full84.couple-place-dialog11{height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain}
+dialog.full84.couple-place-dialog11.wish93{inset:0 0 auto;height:var(--wish96-visible,100dvh);max-height:var(--wish96-visible,100dvh)}
+/* V10.2: quiet heart animation only inside the active relationship card. */
+.couple-count10.couple-love12{position:relative;overflow:hidden;isolation:isolate}
+.couple-love12>.couple-together11,.couple-love12>.couple-days10,.couple-love12>.couple-date11{position:relative;z-index:1}
+.couple-love12 .couple-hearts12{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#app .couple-love12 .couple-heart12{position:absolute;bottom:0;opacity:0;color:#bd8977;font-family:Arial,sans-serif;line-height:1;will-change:transform,opacity;animation:coupleFloat12 12s linear infinite!important}
+#app .couple-love12 .couple-heart12:nth-child(1){left:10%;font-size:16px;--heart-drift12:12px;animation-delay:-1s!important}
+#app .couple-love12 .couple-heart12:nth-child(2){right:9%;font-size:20px;--heart-drift12:-13px;animation-delay:5s!important}
+@keyframes coupleFloat12{0%{opacity:0;transform:translate(0,8px) scale(.78)}6%{opacity:.42}24%{opacity:.32}33%{opacity:0;transform:translate(var(--heart-drift12),-112px) scale(1.04)}100%{opacity:0;transform:translate(var(--heart-drift12),-112px) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#app .couple-love12 .couple-heart12{animation:none!important;opacity:.25;bottom:42px}}
+/* A flat choropleth footprint map, without pins. */
+.couple-world-wrap12{margin-top:20px}
+.couple-world-bar12{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:#927668;font-size:13px}
+.couple-world-select12{max-width:48%;width:auto;min-height:39px;padding:6px 26px 6px 9px;background:#fffaf5;border:1px solid #e2d3c9;border-radius:9px;color:#806354;font-size:13px}
+#map.couple-world12{height:clamp(245px,69vw,455px);min-height:0;background:#e0e9e8;border:1px solid #ddd9d2;border-radius:14px;overflow:hidden}
+#map.couple-world12 .leaflet-control-attribution{font-size:9px;max-width:100%;white-space:normal;background:#fffaf5d9}
+#map.couple-world12 .leaflet-control-zoom a{color:#70574e}
+.couple-world-legend12{display:flex;align-items:center;gap:16px;margin-top:11px;color:#927668;font-size:12px}
+.couple-world-legend12 span{display:inline-flex;align-items:center;gap:6px}
+.couple-world-legend12 i{display:inline-block;height:11px;width:11px;border-radius:3px}
+.couple-visited-swatch12{background:#bb806f}
+.couple-unvisited-swatch12{background:#e7e0d6;border:1px solid #d5cbc0}
+.couple-map-foot12{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;flex-wrap:wrap}
+.couple-map-foot12 .plain{font-size:13px;min-height:39px;text-decoration:underline;text-underline-offset:3px}
+.couple-map-foot12 [hidden]{display:none}
+.couple-map-error12{padding:25px;text-align:center;color:#927668}
+.couple-world-sheet12 .couple-panel10{max-height:52vh;overflow:auto}
+.couple-world-sheet12 .primary84{margin-top:12px}
+.couple-world-sheet12 .couple-row10 small{white-space:normal;display:block;margin-top:3px}
+.couple-world-sheet12 .couple-row10 b{font-weight:500}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog><div id="returnToast" role="status" hidden></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud.js"></script><script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);const defaults=[['travel','旅遊','Travel','✈️'],['shopping','購物','Shopping','🛍️'],['food','食譜','Recipes','🍳'],['fashion','穿搭','Fashion','👗'],['life','生活','Lifestyle','🏠'],['other','其他','Others','📁']].map(([id,name,en,icon])=>({id,name,en,icon}));let db;try{db=JSON.parse(localStorage.getItem('linkPocketV1'))}catch{};if(!db)db={cats:defaults,items:[]};let mapKind='';let page='home',cat='',path=[],query='',sort='new',mode='list',filter='',platformFilter='',map=null,selected=new Set();const save=()=>localStorage.setItem('linkPocketV1',JSON.stringify(db));// Country display and search aliases do not modify stored folder names.
 const countryRows=[
@@ -228,6 +289,7 @@ function initNavigation(){
    history.pushState({lp:'life93',view:viewState(),trail},'');
  }
  $('#dlg').addEventListener('cancel',e=>{e.preventDefault();back()});
+ $('#dlg').addEventListener('close',()=>{if(!$('#dlg').open)disposeCouplePicker11()});
  window.addEventListener('popstate',e=>{
    if(e.state?.lp!=='guard93')return;
    if(page==='home'&&!$('#dlg').open&&Date.now()-exitAt<2000){
@@ -251,7 +313,7 @@ function navCount8(){let n=db.items.filter(x=>!x.cat).length;return n?`<span cla
  const n=db.items.filter(x=>!x.cat).length;
  return `<button class="pending94" type="button" onclick="go('pending')">${glyph('pending')}<span class="grow">待整理</span><span class="pending94-count ${n?'has-items':''}">${n} 則</span><span class="pending94-arrow" aria-hidden="true">›</span></button>`
 }
-function drawBody(){if(map){map.remove();map=null}let a=[],h='';if(page==='home'&&!query){let counts=new Map();for(const item of db.items)counts.set(item.cat,(counts.get(item.cat)||0)+1);h=pendingEntry94()+`<div class="homegrid">`+db.cats.map(c=>`<button type="button" data-cat="${esc(c.id)}" onclick="go('category',this.dataset.cat)"><span class="line">${glyph(c.id)}<small>${counts.get(c.id)||0} 則</small></span><span><strong>${esc(c.name)}</strong><small>${esc(c.en)}</small></span></button>`).join('')+'</div>' }else if(page==='records'){h=recordsBody()}else if(page==='settings'){h=settings84()}else{a=baseItems();if(page==='category'){h+=`<p class="muted">${esc([cname(cat),...path].join(' / '))}</p>`;if(cat==='travel'){h+=`<div class="actions"><button class="${mode==='list'?'selected':''}" onclick="mode='list';drawBody()">☷ 清單</button><button class="map-mode-button ${mode==='map'?'selected':''}" onclick="mode='map';drawBody()">${glyph('map')} 地圖</button></div>`}let groups=childGroups(cat,path);if(mode==='list'&&!query){if(groups.length){h+=`${cat==='travel'&&!path.length?'<h2>國家分類</h2>':''}<div class="panel">`+groups.map((g,i)=>`<button type="button" class="category-card" data-group="${esc(g)}" onclick="go('category',cat,[...path,this.dataset.group])">${cat==='travel'&&!path.length?`<span class="tile">${countryInfo(g)?.flag||'🌐'}</span>`:''}<span class="grow"><b>${esc(g)}</b> <small>${cat==='travel'&&!path.length?esc(countryInfo(g)?.english||''):''}</small></span><small>${a.filter(x=>x.path?.[path.length]===g).length} 則</small><span>❯</span></button>`).join('')+'</div>';}a=a.filter(x=>!x.path?.[path.length]);if(!a.length){$('#body').innerHTML=h;return}}}if(mode==='map'&&page==='category'){let kinds=[...new Set(a.map(x=>effectiveKind(x)))].sort();let visible=a.filter(x=>!mapKind||(effectiveKind(x))===mapKind);h+=`<label>地圖類別篩選</label><select onchange="mapKind=this.value;drawBody()"><option value="">所有類別</option>${kinds.map(k=>`<option value="${esc(k)}" ${mapKind===k?'selected':''}>${esc(k)}</option>`).join('')}</select><p class="muted">${visible.filter(validPoint).length} 則有座標的收藏 · ${visible.filter(x=>!validPoint(x)).length} 則尚未設定座標</p><div id="map"></div><p class="muted">地圖需網路連線。點擊標記可查看收藏及導航。</p>`;$('#body').innerHTML=h;showMap(visible);return}h+=`<div class="line"><h2>${a.length} 則收藏</h2><span><button class="plain" onclick="filters8=!filters8;drawBody()">篩選</button><button class="plain" onclick="toggleSelect8()">${selecting8?'取消':'選取'}</button></span></div>`;if(filters8){h+=`<div class="filter8"><select aria-label="排序" onchange="sort=this.value;drawBody()"><option value="new" ${sort==='new'?'selected':''}>最新新增</option><option value="old" ${sort==='old'?'selected':''}>最早新增</option><option value="title" ${sort==='title'?'selected':''}>標題</option></select>${page==='all'?`<select onchange="filter=this.value;drawBody()"><option value="">所有分類</option>${db.cats.map(c=>`<option value="${esc(c.id)}" ${filter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}<select onchange="platformFilter=this.value;selected.clear();drawBody()"><option value="">所有平台</option>${[...new Set(db.items.map(x=>platform(x.url)))].sort().map(p=>`<option value="${esc(p)}" ${platformFilter===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>`}if(selecting8)h+=`<div class="actions"><button onclick="selectVisible()">全選</button><button onclick="batch()">移動 (${selected.size})</button><button onclick="batchDelete()">刪除</button></div>`;h+=`<div class="panel compact">${a.length?a.map(x=>`<div class="item">${selecting8?`<input type="checkbox" style="width:auto" ${selected.has(x.id)?'checked':''} onchange="this.checked?selected.add('${x.id}'):selected.delete('${x.id}');drawBody()">`:''}<a class="grow articlelink" href="${esc(coverURL(x.url))}" target="_blank" rel="noopener noreferrer"><b>${esc(x.title)}</b><small>${esc(platform(x.url))}${page==='all'&&x.cat?' · '+esc([cname(x.cat),...(x.path||[])].join(' › ')):''}</small></a>${thumb(x)?`<img class="thumb8" src="${esc(thumb(x))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<button class="plain" aria-label="收藏選單" onclick="itemMenu8('${x.id}')">⋯</button></div>`).join(''):'<div class="empty">目前沒有收藏</div>'}</div>`}$('#body').innerHTML=h;if(page==='records'&&cat===COUPLE10&&path[1]==='places'&&mode==='map')coupleMap10()}function selectVisible(){let a=baseItems();if(page==='category'&&mode==='list'&&!query)a=a.filter(x=>!x.path?.[path.length]);a.forEach(x=>selected.add(x.id));drawBody()}function batchDelete(){let n=db.items.filter(x=>selected.has(x.id)).length;if(!n)return alert('請先勾選收藏');if(!confirm('確定刪除已選取的 '+n+' 則收藏？此操作將同步至其他裝置。'))return;db.items=db.items.filter(x=>!selected.has(x.id));selected.clear();save();render()}function validPoint(x){return Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180}function effectiveKind(x){let k=String(x.kind||'').trim();if(k&&k!=='未分類')return k;let p=(x.path||[]).slice(1);return [...p].reverse().find(v=>mapEmoji(v)!=='📍')||p.at(-1)||'未分類'}function mapEmoji(k){return /美食|餐廳|咖啡|甜點|食/.test(k)?'🍴':/購物|商店|買/.test(k)?'🛍️':/住宿|飯店|旅館/.test(k)?'🏨':/交通|車站|機場/.test(k)?'🚉':/景點|神社|樂園/.test(k)?'📷':'📍'}function mapPin88(icons,count){const symbol=icons.length===1&&icons[0]!=='📍'?icons[0]:'';return `<svg class="map-pin-shape" viewBox="0 0 36 42" aria-hidden="true"><path d="M18 40C14 34 3 26 3 17A15 15 0 1 1 33 17C33 26 22 34 18 40Z" fill="#bc806b" stroke="#fff9f3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18" cy="17" r="${symbol?11:6}" fill="#fff9f3"/></svg>${symbol?`<span class="map-pin-category">${esc(symbol)}</span>`:''}${count>1?`<small>${count}</small>`:''}`}// Load vector-map resources only when the user opens a travel map.
+function drawBody(){if(map){map.remove();map=null}let a=[],h='';if(page==='home'&&!query){let counts=new Map();for(const item of db.items)counts.set(item.cat,(counts.get(item.cat)||0)+1);h=pendingEntry94()+`<div class="homegrid">`+db.cats.map(c=>`<button type="button" data-cat="${esc(c.id)}" onclick="go('category',this.dataset.cat)"><span class="line">${glyph(c.id)}<small>${counts.get(c.id)||0} 則</small></span><span><strong>${esc(c.name)}</strong><small>${esc(c.en)}</small></span></button>`).join('')+'</div>' }else if(page==='records'){h=recordsBody()}else if(page==='settings'){h=settings84()}else{a=baseItems();if(page==='category'){h+=`<p class="muted">${esc([cname(cat),...path].join(' / '))}</p>`;if(cat==='travel'){h+=`<div class="actions"><button class="${mode==='list'?'selected':''}" onclick="mode='list';drawBody()">☷ 清單</button><button class="map-mode-button ${mode==='map'?'selected':''}" onclick="mode='map';drawBody()">${glyph('map')} 地圖</button></div>`}let groups=childGroups(cat,path);if(mode==='list'&&!query){if(groups.length){h+=`${cat==='travel'&&!path.length?'<h2>國家分類</h2>':''}<div class="panel">`+groups.map((g,i)=>`<button type="button" class="category-card" data-group="${esc(g)}" onclick="go('category',cat,[...path,this.dataset.group])">${cat==='travel'&&!path.length?`<span class="tile">${countryInfo(g)?.flag||'🌐'}</span>`:''}<span class="grow"><b>${esc(g)}</b> <small>${cat==='travel'&&!path.length?esc(countryInfo(g)?.english||''):''}</small></span><small>${a.filter(x=>x.path?.[path.length]===g).length} 則</small><span>❯</span></button>`).join('')+'</div>';}a=a.filter(x=>!x.path?.[path.length]);if(!a.length){$('#body').innerHTML=h;return}}}if(mode==='map'&&page==='category'){let kinds=[...new Set(a.map(x=>effectiveKind(x)))].sort();let visible=a.filter(x=>!mapKind||(effectiveKind(x))===mapKind);h+=`<label>地圖類別篩選</label><select onchange="mapKind=this.value;drawBody()"><option value="">所有類別</option>${kinds.map(k=>`<option value="${esc(k)}" ${mapKind===k?'selected':''}>${esc(k)}</option>`).join('')}</select><p class="muted">${visible.filter(validPoint).length} 則有座標的收藏 · ${visible.filter(x=>!validPoint(x)).length} 則尚未設定座標</p><div id="map"></div><p class="muted">地圖需網路連線。點擊標記可查看收藏及導航。</p>`;$('#body').innerHTML=h;showMap(visible);return}h+=`<div class="line"><h2>${a.length} 則收藏</h2><span><button class="plain" onclick="filters8=!filters8;drawBody()">篩選</button><button class="plain" onclick="toggleSelect8()">${selecting8?'取消':'選取'}</button></span></div>`;if(filters8){h+=`<div class="filter8"><select aria-label="排序" onchange="sort=this.value;drawBody()"><option value="new" ${sort==='new'?'selected':''}>最新新增</option><option value="old" ${sort==='old'?'selected':''}>最早新增</option><option value="title" ${sort==='title'?'selected':''}>標題</option></select>${page==='all'?`<select onchange="filter=this.value;drawBody()"><option value="">所有分類</option>${db.cats.map(c=>`<option value="${esc(c.id)}" ${filter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}<select onchange="platformFilter=this.value;selected.clear();drawBody()"><option value="">所有平台</option>${[...new Set(db.items.map(x=>platform(x.url)))].sort().map(p=>`<option value="${esc(p)}" ${platformFilter===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>`}if(selecting8)h+=`<div class="actions"><button onclick="selectVisible()">全選</button><button onclick="batch()">移動 (${selected.size})</button><button onclick="batchDelete()">刪除</button></div>`;h+=`<div class="panel compact">${a.length?a.map(x=>`<div class="item">${selecting8?`<input type="checkbox" style="width:auto" ${selected.has(x.id)?'checked':''} onchange="this.checked?selected.add('${x.id}'):selected.delete('${x.id}');drawBody()">`:''}<a class="grow articlelink" href="${esc(coverURL(x.url))}" target="_blank" rel="noopener noreferrer"><b>${esc(x.title)}</b><small>${esc(platform(x.url))}${page==='all'&&x.cat?' · '+esc([cname(x.cat),...(x.path||[])].join(' › ')):''}</small></a>${thumb(x)?`<img class="thumb8" src="${esc(thumb(x))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<button class="plain" aria-label="收藏選單" onclick="itemMenu8('${x.id}')">⋯</button></div>`).join(''):'<div class="empty">目前沒有收藏</div>'}</div>`}$('#body').innerHTML=h;if(page==='records'&&cat===COUPLE10&&path[1]==='places')coupleMap10()}function selectVisible(){let a=baseItems();if(page==='category'&&mode==='list'&&!query)a=a.filter(x=>!x.path?.[path.length]);a.forEach(x=>selected.add(x.id));drawBody()}function batchDelete(){let n=db.items.filter(x=>selected.has(x.id)).length;if(!n)return alert('請先勾選收藏');if(!confirm('確定刪除已選取的 '+n+' 則收藏？此操作將同步至其他裝置。'))return;db.items=db.items.filter(x=>!selected.has(x.id));selected.clear();save();render()}function validPoint(x){return Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180}function effectiveKind(x){let k=String(x.kind||'').trim();if(k&&k!=='未分類')return k;let p=(x.path||[]).slice(1);return [...p].reverse().find(v=>mapEmoji(v)!=='📍')||p.at(-1)||'未分類'}function mapEmoji(k){return /美食|餐廳|咖啡|甜點|食/.test(k)?'🍴':/購物|商店|買/.test(k)?'🛍️':/住宿|飯店|旅館/.test(k)?'🏨':/交通|車站|機場/.test(k)?'🚉':/景點|神社|樂園/.test(k)?'📷':'📍'}function mapPin88(icons,count){const symbol=icons.length===1&&icons[0]!=='📍'?icons[0]:'';return `<svg class="map-pin-shape" viewBox="0 0 36 42" aria-hidden="true"><path d="M18 40C14 34 3 26 3 17A15 15 0 1 1 33 17C33 26 22 34 18 40Z" fill="#bc806b" stroke="#fff9f3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18" cy="17" r="${symbol?11:6}" fill="#fff9f3"/></svg>${symbol?`<span class="map-pin-category">${esc(symbol)}</span>`:''}${count>1?`<small>${count}</small>`:''}`}// Load vector-map resources only when the user opens a travel map.
 // Use the existing Leaflet map, markers and popup handlers with the Bright basemap.
 const BRIGHT_STYLE89='https://tiles.openfreemap.org/styles/bright';
 const BRIGHT_ATTRIBUTION89='<a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>';
@@ -288,7 +350,7 @@ function addBrightBasemap89(owner){
   status.className='bright-status89';status.textContent='地圖載入中…';status.setAttribute('role','status');
   container.append(status);
   let layer=null,timer=null,dead=false,usingFallback=false;
-  const alive=()=>!dead&&map===owner&&container.isConnected;
+  const alive=()=>!dead&&(map===owner||couplePickerMap11===owner)&&container.isConnected;
   owner.once('unload',()=>{dead=true;clearTimeout(timer);status.remove()});
   function fallback(){
     if(!alive()||usingFallback)return;
@@ -335,7 +397,7 @@ function installWishViewport96(){
  window.visualViewport?.addEventListener('resize',update,{passive:true});
  window.visualViewport?.addEventListener('scroll',update,{passive:true});
 }
-function modal(h,style=''){pick8=null;$('#dlg').className=style;$('#dlg').innerHTML=h;exitAt=0;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;wishViewport96()}function closeD(){pick8=null;$('#dlg').close()}function options(v){return '<option value="">暫不分類</option>'+db.cats.map(c=>`<option value="${c.id}" ${v===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}function canonical(u){try{let a=new URL(u);let h=a.hostname.toLowerCase().replace(/^www\./,'');let m;if(h==='youtu.be')m=a.pathname.split('/')[1];else if(['youtube.com','m.youtube.com'].includes(h))m=a.searchParams.get('v')||a.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)?.[1];if(m&&/^[\w-]{11}$/.test(m))return 'youtube:'+m;if(['instagram.com','threads.net','threads.com'].includes(h)){let k=a.pathname.match(/\/(p|reel|post)\/([^/]+)/);if(k)return (h==='instagram.com'?'ig:':'threads:')+k[2]}for(let k of [...a.searchParams.keys()])if(/^utm_/i.test(k)||['fbclid','gclid','igsh','igshid'].includes(k))a.searchParams.delete(k);return a.href}catch{return u}}function coverURL(u){try{let a=new URL(u);return ['https:','http:'].includes(a.protocol)?a.href:''}catch{return ''}}function thumb(x){if(x.cover)return coverURL(x.cover);let k=canonical(x.url);return k.startsWith('youtube:')?'https://i.ytimg.com/vi/'+k.slice(8)+'/hqdefault.jpg':''}function tileImage(x){let u=thumb(x);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.parentElement.textContent='🔗'">`:''}// Photon public demo is intended for occasional, user-triggered searches.
+function modal(h,style=''){disposeCouplePicker11();pick8=null;$('#dlg').className=style;$('#dlg').innerHTML=h;exitAt=0;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;wishViewport96()}function closeD(){disposeCouplePicker11();pick8=null;$('#dlg').close()}function options(v){return '<option value="">暫不分類</option>'+db.cats.map(c=>`<option value="${c.id}" ${v===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}function canonical(u){try{let a=new URL(u);let h=a.hostname.toLowerCase().replace(/^www\./,'');let m;if(h==='youtu.be')m=a.pathname.split('/')[1];else if(['youtube.com','m.youtube.com'].includes(h))m=a.searchParams.get('v')||a.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)?.[1];if(m&&/^[\w-]{11}$/.test(m))return 'youtube:'+m;if(['instagram.com','threads.net','threads.com'].includes(h)){let k=a.pathname.match(/\/(p|reel|post)\/([^/]+)/);if(k)return (h==='instagram.com'?'ig:':'threads:')+k[2]}for(let k of [...a.searchParams.keys()])if(/^utm_/i.test(k)||['fbclid','gclid','igsh','igshid'].includes(k))a.searchParams.delete(k);return a.href}catch{return u}}function coverURL(u){try{let a=new URL(u);return ['https:','http:'].includes(a.protocol)?a.href:''}catch{return ''}}function thumb(x){if(x.cover)return coverURL(x.cover);let k=canonical(x.url);return k.startsWith('youtube:')?'https://i.ytimg.com/vi/'+k.slice(8)+'/hqdefault.jpg':''}function tileImage(x){let u=thumb(x);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.parentElement.textContent='🔗'">`:''}// Photon public demo is intended for occasional, user-triggered searches.
 const placeCache=new Map();
 let placeInFlight=false,lastPlaceRequest=0;
 const PHOTON_SEARCH='https://photon.komoot.io/api/';
@@ -381,7 +443,7 @@ async function photonSearch(q,code){
       const p=feature.properties||{},c=feature.geometry?.coordinates||[];
       const name=p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||p.city||p.state||q;
       const address=[name,...new Set([[p.street,p.housenumber].filter(Boolean).join(' '),p.district,p.city,p.county,p.state,p.country].filter(v=>v&&v!==name))].join(' · ');
-      return {name,address,lat:c[1],lng:c[0],code:(p.countrycode||'').toUpperCase()};
+      return {name,address,lat:c[1],lng:c[0],code:(p.countrycode||'').toUpperCase(),country:p.country||'',state:p.state||'',county:p.county||'',city:p.city||'',district:p.district||''};
     }).filter(x=>validPoint(x)&&(!code||!x.code||x.code===code));
     if(placeCache.size>=80)placeCache.delete(placeCache.keys().next().value);
     placeCache.set(key,results);
@@ -445,7 +507,7 @@ function pickAdd8(){let {c,p}=pick8,n=$('#picker84 .newpick').value.trim();if(!n
 function pickChoose8(){let {f,c,p}=pick8;f.cat.value=c;f.sub.value=p.join('/');f.querySelector('.picklabel').innerHTML=`<span>${esc(p.at(-1)||cname(c))}</span><small>${esc(c&&p.length?[cname(c),...p].join(' › '):'')}　›</small>`;cancelPicker84();if(f.id==='editform')fields();if(f.id==='move84')f.requestSubmit()}
 function itemMenu8(id){let x=db.items.find(y=>y.id===id);modal(`<div class="handle84"></div><h2 class="center84">收藏操作</h2><p class="muted center84">${esc(x?.title)}</p><button class="settingrow" onclick="edit('${id}')">編輯收藏</button><button class="settingrow" onclick="move84('${id}')">移動分類</button><button class="settingrow danger84" onclick="del('${id}')">刪除收藏</button><button class="cancel84" onclick="closeD()">取消</button>`,'sheet84')}
 function move84(id){let x=db.items.find(y=>y.id===id);modal(`<form id="move84">${pickerField8(x.cat,x.path||[])}</form>`,'full84');let f=$('#move84');f.onsubmit=e=>{e.preventDefault();x.cat=f.cat.value;x.path=x.cat?splitPath(f.sub.value):[];save();closeD();render()};openPicker8(f)}
-function edit(id){let x=db.items.find(y=>y.id===id)||{cat:page==='category'?cat:page==='pending'?'':lastCat8,path:page==='category'?path:page==='pending'?[]:lastPath8,title:'',url:''};modal(`<form id="editform"><div class="line"><h2>${id?'編輯':'新增'}收藏</h2><button class="plain" type="button" onclick="closeD()">✕</button></div><label>收藏連結</label><input name="url" type="url" required value="${esc(x.url)}" placeholder="https://..."><label>標題（選填）</label><input name="title" value="${esc(x.title)}"><label>收藏位置</label>${pickerField8(x.cat,x.path||[])}<label>個人筆記（選填）</label><textarea name="note" rows="2">${esc(x.note)}</textarea><details><summary>更多選填資訊</summary><label>類別／標籤</label><input name="kind" value="${esc(x.kind)}"><label>封面圖片網址（選填）</label><input name="cover" type="url" value="${esc(x.cover)}"><div id="fields"></div></details><div class="foot84"><button class="primary84" type="submit">${id?'儲存變更':'儲存收藏'}</button>${!id?`<button class="plain" type="button" onclick="quickPending()">先放入待整理</button>`:''}</div></form>`,'full84');window.fields=()=>{let f=$('#editform'),t=f.cat.value==='travel';if(f.place)return;$('#fields').innerHTML=t?`<label>搜尋景點／店家</label><div class="line"><input name="place" value="${esc(x.place)}" placeholder="店名、景點或地址" onkeydown="if(event.key==='Enter'){event.preventDefault();placeSearch()}" oninput="document.getElementById('placeResults').textContent=''"><button type="button" data-place-search onclick="placeSearch()">搜尋</button></div><div id="placeResults" aria-live="polite"></div><small>地點資料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · Photon</small><label>地圖座標（選填）</label><div class="line"><input name="lat" type="number" step="any" min="-90" max="90" placeholder="緯度" value="${esc(x.lat)}"><input name="lng" type="number" step="any" min="-180" max="180" placeholder="經度" value="${esc(x.lng)}"></div><small>可直接將 Google Maps 的座標（緯度, 經度）貼到搜尋欄。</small>`:''};fields();$('#editform').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let u;try{u=new URL(d.url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('請輸入有效的 HTTP 或 HTTPS 網址');return}if(db.items.some(y=>y.id!==id&&canonical(y.url)===canonical(u.href))&&!confirm('此連結已收藏，仍要儲存？'))return;let y={...x,id:id||uid(),url:u.href,title:d.title.trim()||platform(u.href),cat:d.cat,path:d.cat?splitPath(d.sub):[],kind:d.kind,note:d.note,place:d.cat==='travel'?(d.place||'').trim():'',cover:coverURL(d.cover),created:x.created||Date.now()};if(d.cat==='travel'&&d.lat&&d.lng){y.lat=Number(d.lat);y.lng=Number(d.lng)}else{delete y.lat;delete y.lng}db.items=db.items.filter(z=>z.id!==id);db.items.push(y);lastCat8=y.cat;lastPath8=y.path;save();closeD();render()}}function quickPending(){let f=$('#editform');if(!f.reportValidity())return;let u;try{u=new URL(f.url.value);if(!['http:','https:'].includes(u.protocol))throw 0}catch{return alert('請輸入有效網址')}if(db.items.some(x=>canonical(x.url)===canonical(u.href)))return alert('此連結已收藏');db.items.push({id:uid(),url:u.href,title:f.title.value.trim()||platform(u.href),cat:'',path:[],kind:f.kind.value,note:f.note.value,cover:coverURL(f.cover.value),created:Date.now()});save();closeD();go('pending')}function del(id){if(confirm('確定刪除收藏？')){db.items=db.items.filter(x=>x.id!==id);save();closeD();render()}}function settings84(){if(cat==='recordmanage')return recordManage();if(cat==='data')return `<p class="muted">備份與還原</p><div class="panel compact">${[['匯出 JSON','backup()'],['匯出 CSV','csv()'],['匯入資料','importDialog()'],['加入示範資料','demo()']].map(([n,a])=>`<button class="settingrow" onclick="${a}">${n}<span>›</span></button>`).join('')}</div>`;if(cat==='manage'){let id=path[0],p=path.slice(1),groups=id?childGroups(id,p):db.cats.map(x=>x.id);return `<div class="line"><small>${esc(id?[cname(id),...p].join(' / '):'點擊分類管理下一層')}</small><button class="add94" aria-label="新增分類" onclick="addManage84()"><span aria-hidden="true">＋</span> 新增</button></div><div class="panel compact">${groups.map(g=>`<div class="item"><button class="settingrow grow" data-g="${esc(g)}" onclick="go('settings','manage',[...path,this.dataset.g])">${!id?glyph(g):''}<span class="grow">${esc(id?g:cname(g))}</span><span>›</span></button><button class="plain" data-g="${esc(g)}" onclick="manageMenu84(this.dataset.g)">⋯</button></div>`).join('')||'<p class="muted">目前沒有子分類</p>'}</div>`}return `${cloudPanel()}<div class="panel compact"><button class="settingrow" onclick="go('settings','manage')">收藏分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','recordmanage')">紀錄分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','data')">資料管理<span>›</span></button></div><p class="muted">關於應用程式</p><div class="panel compact"><div class="settingrow">目前版本<span>V10.0</span></div></div>`}
+function edit(id){let x=db.items.find(y=>y.id===id)||{cat:page==='category'?cat:page==='pending'?'':lastCat8,path:page==='category'?path:page==='pending'?[]:lastPath8,title:'',url:''};modal(`<form id="editform"><div class="line"><h2>${id?'編輯':'新增'}收藏</h2><button class="plain" type="button" onclick="closeD()">✕</button></div><label>收藏連結</label><input name="url" type="url" required value="${esc(x.url)}" placeholder="https://..."><label>標題（選填）</label><input name="title" value="${esc(x.title)}"><label>收藏位置</label>${pickerField8(x.cat,x.path||[])}<label>個人筆記（選填）</label><textarea name="note" rows="2">${esc(x.note)}</textarea><details><summary>更多選填資訊</summary><label>類別／標籤</label><input name="kind" value="${esc(x.kind)}"><label>封面圖片網址（選填）</label><input name="cover" type="url" value="${esc(x.cover)}"><div id="fields"></div></details><div class="foot84"><button class="primary84" type="submit">${id?'儲存變更':'儲存收藏'}</button>${!id?`<button class="plain" type="button" onclick="quickPending()">先放入待整理</button>`:''}</div></form>`,'full84');window.fields=()=>{let f=$('#editform'),t=f.cat.value==='travel';if(f.place)return;$('#fields').innerHTML=t?`<label>搜尋景點／店家</label><div class="line"><input name="place" value="${esc(x.place)}" placeholder="店名、景點或地址" onkeydown="if(event.key==='Enter'){event.preventDefault();placeSearch()}" oninput="document.getElementById('placeResults').textContent=''"><button type="button" data-place-search onclick="placeSearch()">搜尋</button></div><div id="placeResults" aria-live="polite"></div><small>地點資料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · Photon</small><label>地圖座標（選填）</label><div class="line"><input name="lat" type="number" step="any" min="-90" max="90" placeholder="緯度" value="${esc(x.lat)}"><input name="lng" type="number" step="any" min="-180" max="180" placeholder="經度" value="${esc(x.lng)}"></div><small>可直接將 Google Maps 的座標（緯度, 經度）貼到搜尋欄。</small>`:''};fields();$('#editform').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let u;try{u=new URL(d.url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('請輸入有效的 HTTP 或 HTTPS 網址');return}if(db.items.some(y=>y.id!==id&&canonical(y.url)===canonical(u.href))&&!confirm('此連結已收藏，仍要儲存？'))return;let y={...x,id:id||uid(),url:u.href,title:d.title.trim()||platform(u.href),cat:d.cat,path:d.cat?splitPath(d.sub):[],kind:d.kind,note:d.note,place:d.cat==='travel'?(d.place||'').trim():'',cover:coverURL(d.cover),created:x.created||Date.now()};if(d.cat==='travel'&&d.lat&&d.lng){y.lat=Number(d.lat);y.lng=Number(d.lng)}else{delete y.lat;delete y.lng}db.items=db.items.filter(z=>z.id!==id);db.items.push(y);lastCat8=y.cat;lastPath8=y.path;save();closeD();render()}}function quickPending(){let f=$('#editform');if(!f.reportValidity())return;let u;try{u=new URL(f.url.value);if(!['http:','https:'].includes(u.protocol))throw 0}catch{return alert('請輸入有效網址')}if(db.items.some(x=>canonical(x.url)===canonical(u.href)))return alert('此連結已收藏');db.items.push({id:uid(),url:u.href,title:f.title.value.trim()||platform(u.href),cat:'',path:[],kind:f.kind.value,note:f.note.value,cover:coverURL(f.cover.value),created:Date.now()});save();closeD();go('pending')}function del(id){if(confirm('確定刪除收藏？')){db.items=db.items.filter(x=>x.id!==id);save();closeD();render()}}function settings84(){if(cat==='recordmanage')return recordManage();if(cat==='data')return `<p class="muted">備份與還原</p><div class="panel compact">${[['匯出 JSON','backup()'],['匯出 CSV','csv()'],['匯入資料','importDialog()'],['加入示範資料','demo()']].map(([n,a])=>`<button class="settingrow" onclick="${a}">${n}<span>›</span></button>`).join('')}</div>`;if(cat==='manage'){let id=path[0],p=path.slice(1),groups=id?childGroups(id,p):db.cats.map(x=>x.id);return `<div class="line"><small>${esc(id?[cname(id),...p].join(' / '):'點擊分類管理下一層')}</small><button class="add94" aria-label="新增分類" onclick="addManage84()"><span aria-hidden="true">＋</span> 新增</button></div><div class="panel compact">${groups.map(g=>`<div class="item"><button class="settingrow grow" data-g="${esc(g)}" onclick="go('settings','manage',[...path,this.dataset.g])">${!id?glyph(g):''}<span class="grow">${esc(id?g:cname(g))}</span><span>›</span></button><button class="plain" data-g="${esc(g)}" onclick="manageMenu84(this.dataset.g)">⋯</button></div>`).join('')||'<p class="muted">目前沒有子分類</p>'}</div>`}return `${cloudPanel()}<div class="panel compact"><button class="settingrow" onclick="go('settings','manage')">收藏分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','recordmanage')">紀錄分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','data')">資料管理<span>›</span></button></div><p class="muted">關於應用程式</p><div class="panel compact"><div class="settingrow">目前版本<span>V10.2</span></div></div>`}
 function addManage84(){if(!path.length)return categoryEdit();let id=path[0],p=path.slice(1);modal(`<form id="manageform84"><h2>新增子分類</h2><input name="name" required placeholder="分類名稱"><div class="foot84"><button class="primary84">新增</button></div></form>`);$('#manageform84').onsubmit=e=>{e.preventDefault();let n=e.target.elements.name.value.trim();if(!n||n.includes('/')||childGroups(id,p).includes(n))return alert('名稱無效或已存在');let c=db.cats.find(x=>x.id===id);c.subpaths=[...(c.subpaths||[]),[...p,n]];save();closeD();render()}}
 function manageMenu84(g){let id=path[0];modal(`<div class="handle84"></div><h2 class="center84">${esc(id?g:cname(g))}</h2><button class="settingrow" data-g="${esc(g)}" onclick="renameManage84(this.dataset.g)">編輯分類</button>${(id||g!=='travel')?`<button class="settingrow danger84" data-g="${esc(g)}" onclick="deleteManage84(this.dataset.g)">刪除分類</button>`:''}<button class="cancel84" onclick="closeD()">取消</button>`,'sheet84')}
 function renameManage84(g){if(!path.length)return categoryEdit(g);let id=path[0],old=[...path.slice(1),g];modal(`<form id="rename84"><h2>編輯分類</h2><input name="name" required value="${esc(g)}"><div class="foot84"><button class="primary84">儲存</button></div></form>`);$('#rename84').onsubmit=e=>{e.preventDefault();let n=e.target.elements.name.value.trim();if(!n||n.includes('/')||(n!==g&&childGroups(id,old.slice(0,-1)).includes(n)))return alert('名稱無效或已存在');let change=p=>prefix(p,old)?[...old.slice(0,-1),n,...p.slice(old.length)]:p;let c=db.cats.find(x=>x.id===id);c.subpaths=(c.subpaths||[]).map(change);db.items.filter(x=>x.cat===id).forEach(x=>x.path=change(x.path||[]));save();closeD();render()}}
@@ -573,10 +635,10 @@ function coupleIcon10(k){return glyph(k)}
 function coupleRow10(icon,name,right,attrs){
  return `<button type="button" class="couple-row10" ${attrs}>${coupleIcon10(icon)}<span class="grow">${esc(name)}</span>${right?'<small>'+esc(right)+'</small>':''}<span class="couple-chevron10" aria-hidden="true">›</span></button>`;
 }
-function coupleOpen10(id,sub){go('records',COUPLE10,id?[id,...(sub?[sub]:[])]:[])}
+function coupleOpen10(id,sub){if(sub==='places')coupleWorldCountry12='';go('records',COUPLE10,id?[id,...(sub?[sub]:[])]:[])}
 function coupleHome10(){
  const p=activeCouple10(),stats=p?dateStats10(p):null;
- return `<button class="couple-entry10" onclick="coupleOpen10()">${glyph('heart10')}<span class="grow"><b>我們</b><small>${p?'在一起 '+stats.days.toLocaleString('zh-TW')+' 天':'設定交往日期'}</small></span><span class="couple-chevron10" aria-hidden="true">›</span></button>`;
+ return `<button class="couple-entry10" onclick="coupleOpen10()">${glyph('heart10')}<span class="grow"><b>我們</b><small>${p?'在一起 '+stats.days.toLocaleString('zh-TW')+' 天':'設定交往紀念日'}</small></span><span class="couple-chevron10" aria-hidden="true">›</span></button>`;
 }
 function coupleHeader10(){
  if(path[0]==='manage')return ['伴侶管理',''];
@@ -591,9 +653,9 @@ function coupleBody10(){
  if(path[0]&&!p)return '<div class="panel empty">找不到這位伴侶的記錄。<p><button onclick="go(\'records\',COUPLE10,[\'manage\'])">返回伴侶管理</button></p></div>';
  if(p&&sub==='settings')return coupleSettings10(p);
  if(p&&coupleKinds10[sub])return coupleList10(p,sub);
- if(!p)return `<div class="couple-count10"><span>在一起</span><div class="couple-days10"><strong>—</strong><span>天</span></div><button class="add94" onclick="coupleProfileEdit10()">設定交往日期</button></div>${coupleProfiles10().length?'<div class="panel couple-panel10">'+coupleRow10('records','查看已封存的記錄','',"onclick=\"go('records',COUPLE10,['manage'])\"")+'</div>':''}`;
+ if(!p)return `<div class="couple-count10 couple-empty11"><button class="add94" onclick="coupleProfileEdit10()">設定交往紀念日</button></div>${coupleProfiles10().length?'<div class="panel couple-panel10">'+coupleRow10('records','查看已封存的記錄','',"onclick=\"go('records',COUPLE10,['manage'])\"")+'</div>':''}`;
  const stats=dateStats10(p);
- return `<div class="couple-count10">${p.name?'<b class="couple-name10">'+esc(p.name)+'</b>':''}<span>${p.end?'在一起過':'在一起'}</span><div class="couple-days10"><strong>${stats.days.toLocaleString('zh-TW')}</strong><span>天</span></div><small>${p.end?esc(dateDisplay10(p.start)+' – '+dateDisplay10(p.end)):'交往日期 '+esc(dateDisplay10(p.start))}</small><div class="couple-anniversary10">${p.end?'已封存':stats.anniversary?'交往 '+stats.years+' 週年':stats.next?'下次紀念日 '+dateDisplay10(stats.next):''}</div></div>
+ return `<div class="couple-count10${p.end?'':' couple-love12'}">${p.end?'':'<div class="couple-hearts12" aria-hidden="true"><span class="couple-heart12">♥</span><span class="couple-heart12">♥</span></div>'}<span class="couple-together11">${p.name?'和 '+esc(p.name)+' ':''}${p.end?'在一起過':'在一起'}</span><div class="couple-days10"><strong>${stats.days.toLocaleString('zh-TW')}</strong><span>天</span></div><small class="couple-date11">${p.end?esc(dateDisplay10(p.start)+' – '+dateDisplay10(p.end))+'（已封存）':'交往紀念日 '+esc(dateDisplay10(p.start))}</small></div>
  <div class="panel couple-panel10">${Object.entries(coupleKinds10).map(([k,[label,icon]])=>coupleRow10(icon,label,'',`data-id="${esc(p.id)}" data-sub="${k}" onclick="coupleOpen10(this.dataset.id,this.dataset.sub)"`)).join('')}</div>`;
 }
 function coupleManage10(){
@@ -618,7 +680,7 @@ function coupleField10(name,label,value='',type='text',attrs=''){
 function coupleProfileEdit10(id){
  const p=id?findCouple10(id):null;if(id&&!p)return;
  if(!p&&activeCouple10())return alert('請先結束目前的關係。');
- const f=coupleForm10(p?'編輯伴侶':'新增伴侶',coupleField10('name','伴侶名稱（選填）',p?.name||'','text','maxlength="80"')+coupleField10('start','交往日期',p?.start||todayLife(),'date',`required min="1900-01-01" max="${esc(p?.end||todayLife())}"`),'儲存');
+ const f=coupleForm10(p?'編輯伴侶':'設定交往紀念日',coupleField10('name','伴侶名稱（選填）',p?.name||'','text','maxlength="80"')+coupleField10('start','交往紀念日',p?.start||todayLife(),'date',`required min="1900-01-01" max="${esc(p?.end||todayLife())}"`),'儲存');
  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));if(!Number.isFinite(dateStamp10(d.start))||d.start>(p?.end||todayLife()))return alert('請輸入正確的交往日期');if(!p&&activeCouple10())return alert('目前已有伴侶。');let target=p;if(p)Object.assign(p,{name:d.name.trim(),start:d.start});else{target={id:uid(),name:d.name.trim(),start:d.start,end:'',created:Date.now()};(db.coupleProfiles??=[]).push(target)}recordSave();closeD();if(!p){if(path[0]==='manage')coupleOpen10(target.id);else render()}else render()}
 }
 function coupleEnd10(id){
@@ -631,11 +693,41 @@ function coupleDeleteProfile10(id){
 function coupleTrip10(e){return e.tripId?(db.records||[]).find(r=>r.id===e.tripId&&r.type==='trip'):null}
 function coupleEntryView10(e){const r=coupleTrip10(e);return r?{...e,name:r.name,date:r.date,place:[r.country,r.place].filter(Boolean).join(' ・ '),end:r.end}:e}
 function coupleRows10(p,k){return coupleEntries10().filter(e=>e.profileId===p.id&&e.kind===k).map(coupleEntryView10).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.created||0)-(b.created||0))}
+const COUPLE_UNKNOWN11='__uncategorized__';
+function coupleCountry11(value){
+ const raw=String(value||'').trim();if(!raw||raw===COUPLE_UNKNOWN11)return '';
+ const row=countryRows.find(r=>r[0]===countryInfo(raw)?.code);return row?row[2]:raw;
+}
+function coupleCountryLabel11(v){return v===COUPLE_UNKNOWN11?'未選擇國家／地區':coupleCountry11(v)}
+function coupleEntryCountry11(e){
+ if(e.country)return coupleCountry11(e.country)||COUPLE_UNKNOWN11;
+ const r=coupleTrip10(e);if(r?.country)return coupleCountry11(r.country)||COUPLE_UNKNOWN11;
+ const part=String(e.place||'').split(/[・·／/,，]/)[0].trim();
+ return countryInfo(part)?coupleCountry11(part):COUPLE_UNKNOWN11;
+}
+function coupleVisiblePlaces11(p){const selected=path[2];return coupleRows10(p,'places').filter(e=>!selected||coupleEntryCountry11(e)===selected)}
+function coupleItemList11(a,k){
+ return `<div class="panel compact couple-list10">${a.map(e=>`<div class="item couple-item10"><button class="grow life-detail" data-id="${esc(e.id)}" onclick="coupleDetail10(this.dataset.id)"><b>${esc(e.name)}</b>${e.place&&e.place!==e.name&&k!=='first'?'<small>'+esc(e.place)+'</small>':''}</button><small class="couple-item-date10">${esc(dateDisplay10(e.date))}</small><button class="plain couple-more10" aria-label="記錄選單" data-id="${esc(e.id)}" onclick="coupleEntryMenu10(this.dataset.id)">⋯</button></div>`).join('')||'<div class="empty">目前沒有記錄</div>'}</div>`;
+}
 function coupleList10(p,k){
- const a=coupleRows10(p,k),count=a.filter(validPoint).length;
- const list=`<div class="panel compact couple-list10">${a.map(e=>`<div class="item couple-item10"><button class="grow life-detail" data-id="${esc(e.id)}" onclick="coupleDetail10(this.dataset.id)"><b>${esc(e.name)}</b>${e.place&&k!=='first'?'<small>'+esc(e.place)+'</small>':''}</button><small class="couple-item-date10">${esc(dateDisplay10(e.date))}</small><button class="plain couple-more10" aria-label="記錄選單" data-id="${esc(e.id)}" onclick="coupleEntryMenu10(this.dataset.id)">⋯</button></div>`).join('')||'<div class="empty">目前沒有記錄</div>'}</div>`;
- if(k!=='places')return list;
- return `<div class="actions couple-toggle10"><button class="${mode==='list'?'selected':''}" onclick="mode='list';drawBody()">清單</button><button class="map-mode-button ${mode==='map'?'selected':''}" onclick="mode='map';drawBody()">${glyph('map')} 地圖</button></div>${mode==='map'?`<p class="muted">${count} 個已設定座標 · ${a.length-count} 個尚未設定</p><div id="map" class="couple-map10"></div><p class="muted">點擊圖釘查看地點，未設定座標的記錄仍保留在清單。</p>`:list}`;
+ if(k!=='places')return coupleItemList11(coupleRows10(p,k),k);
+ const a=coupleRows10(p,k),countries=new Set(a.map(coupleEntryCountry11).filter(c=>c!==COUPLE_UNKNOWN11));
+ return `<section class="couple-world-wrap12"><div class="couple-world-bar12"><span id="coupleWorldCount12">${countries.size} 個國家／地區 · ${a.length} 個地方</span><select id="coupleWorldSelect12" class="couple-world-select12" aria-label="切換世界全圖與國家" onchange="coupleSelectCountry12(this.value)"><option value="">世界全圖</option></select></div><div id="map" class="couple-world12" aria-label="一起去過的世界色塊地圖"><div class="couple-map-error12">地圖載入中…</div></div><div class="couple-world-legend12"><span><i class="couple-visited-swatch12"></i>去過</span><span><i class="couple-unvisited-swatch12"></i>未去過</span></div><div class="couple-map-foot12"><small id="coupleWorldHint12">${a.length?'點選國家查看地區':'點選地區或從右上角新增'}</small><button id="coupleWorldInfo12" type="button" class="plain" onclick="coupleCountryDetails12()" hidden>查看足跡</button><button id="coupleWorldReset12" type="button" class="plain" onclick="coupleSelectCountry12('')" hidden>世界全圖</button><button id="coupleWorldUnknown12" class="plain" type="button" onclick="coupleUnknown12()" hidden>未分類</button></div></section>`;
+}
+function coupleSheet12(title,rows,key='',region=''){
+ const body=rows.map(e=>`<button class="couple-row10" data-id="${esc(e.id)}" onclick="coupleDetail10(this.dataset.id)"><span class="grow"><b>${esc(e.name)}</b>${e.date?'<small>'+esc(dateDisplay10(e.date))+'</small>':''}</span><span class="couple-chevron10">›</span></button>`).join('');
+ modal(`<div class="handle84"></div><div class="line"><h2>${esc(title)}</h2><button class="plain" aria-label="關閉" onclick="closeD()">✕</button></div><div class="panel couple-panel10">${body||'<div class="empty">目前沒有記錄</div>'}</div>${key?`<button class="primary84" data-country="${esc(key)}" data-region="${esc(region)}" onclick="coupleAddArea12(this.dataset.country,this.dataset.region)">＋ 新增地點</button>`:''}`,'sheet84 couple-world-sheet12');
+}
+function coupleCountryDetails12(){
+ const ctx=map?._coupleCtx12,key=ctx?.selected;if(!ctx||!key)return;
+ coupleSheet12(coupleGeoCountryName12(key),ctx.byCountry.get(key)||[],key)
+}
+function coupleUnknown12(){
+ const ctx=map?._coupleCtx12,p=shownCouple10();if(!p)return;
+ coupleSheet12('尚未分類的地點',ctx?ctx.unknown:coupleRows10(p,'places'))
+}
+function coupleAddArea12(key,region=''){
+ coupleEditEntry10(null,{country:coupleGeoCountryName12(key),region,name:region?coupleGeoRegionName12(key,region):''})
 }
 function coupleAdd10(){
  const p=shownCouple10(),k=path[1];if(!p||!coupleKinds10[k])return;
@@ -644,35 +736,131 @@ function coupleAdd10(){
 }
 function coupleLinkTrip10(){
  const p=shownCouple10();if(!p)return;
- const used=new Set(coupleEntries10().map(e=>e.tripId).filter(Boolean));
+ const used=new Set(coupleEntries10().filter(e=>e.profileId===p.id).map(e=>e.tripId).filter(Boolean));
  const rows=(db.records||[]).filter(r=>r.type==='trip'&&!used.has(r.id)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  modal(`<div class="line"><h2>選擇旅遊紀錄</h2><button class="plain" aria-label="關閉" onclick="closeD()">✕</button></div><div class="panel couple-panel10">${rows.map(r=>coupleRow10('plane',r.name,dateDisplay10(r.date),`data-id="${esc(r.id)}" onclick="coupleSaveTrip10(this.dataset.id)"`)).join('')||'<div class="empty">沒有可連結的旅遊紀錄</div>'}</div>`,'full84')
 }
 function coupleSaveTrip10(id){
  const p=shownCouple10(),r=(db.records||[]).find(r=>r.id===id&&r.type==='trip');
- if(!p||!r||coupleEntries10().some(e=>e.tripId===id))return;
- (db.coupleEntries??=[]).push({id:uid(),profileId:p.id,kind:'places',tripId:id,name:r.name,date:r.date,place:[r.country,r.place].filter(Boolean).join(' ・ '),created:Date.now()});recordSave();closeD();render()
+ if(!p||!r||coupleEntries10().some(e=>e.profileId===p.id&&e.tripId===id))return;
+ (db.coupleEntries??=[]).push({id:uid(),profileId:p.id,kind:'places',tripId:id,name:r.name,date:r.date,country:coupleCountry11(r.country),place:[r.country,r.place].filter(Boolean).join(' ・ '),created:Date.now()});recordSave();closeD();render()
 }
 function coupleEntryForView10(id){const p=shownCouple10();return p?coupleEntries10().find(e=>e.id===id&&e.profileId===p.id):null}
-function coupleEditEntry10(id){
+// The dialog map is separate from the collection/visited map, so closing it can never remove the underlying map.
+let couplePickerMap11=null,coupleMarker11=null,couplePickerPoint11=null,coupleSearchSerial11=0;
+const countryViews11={TW:[23.7,120.95,7],JP:[36.4,138.3,5],KR:[36.3,127.8,7],TH:[13.7,101,6],HK:[22.32,114.17,11],SG:[1.35,103.82,11],MO:[22.17,113.55,12],US:[39,-98,3],FR:[46.6,2.5,5],GB:[54,-2,5],AU:[-25,134,4],CN:[35,104,4],VN:[16,107,5],MY:[4,109,5],CA:[56,-106,3],DE:[51,10,5],IT:[42.5,12,5],PH:[12.5,122,5],NZ:[-41,174,5]};
+function countryView11(name){return countryViews11[countryInfo(name)?.code]||[25,130,3]}
+function disposeCouplePicker11(){
+ ++coupleSearchSerial11;
+ if(couplePickerMap11){try{couplePickerMap11.remove()}catch{}}
+ couplePickerMap11=null;coupleMarker11=null;couplePickerPoint11=null;
+}
+function coupleCountrySelect11(country){
+ const c=coupleCountry11(country),known=countryRows.some(r=>r[2]===c),custom=c&&!known;
+ return `<label>國家／地區<select name="countrySelect" onchange="coupleCountryChanged11()"><option value="">選擇國家／地區</option>${countryRows.map(r=>`<option value="${esc(r[2])}" ${c===r[2]?'selected':''}>${esc(r[2])}</option>`).join('')}<option value="__other__" ${custom?'selected':''}>其他（自行輸入）</option></select></label><label id="coupleOtherCountry11" ${custom?'':'hidden'}>國家／地區名稱<input name="countryOther" onchange="coupleCountryChanged11()" value="${custom?esc(c):''}" maxlength="80"/></label>`;
+}
+function coupleFormCountry11(f){
+ const v=f.elements.countrySelect.value;
+ return coupleCountry11(v==='__other__'?f.elements.countryOther.value:v);
+}
+function coupleMapStatus11(text){
+ const out=$('#couplePointStatus11');if(out)out.textContent=text;
+}
+function coupleRegionOptions12(f,selected=''){
+ const select=f?.elements.regionSelect;if(!select)return;
+ const geo=window.COUPLE_GEO12,key=geo?coupleGeoCountryKey12({country:coupleFormCountry11(f)},geo):'',features=geo?.regions[key]||[];
+ const options=[...new Set(features.map(q=>q.properties.name))].sort((a,b)=>coupleGeoRegionName12(key,a).localeCompare(coupleGeoRegionName12(key,b),'zh-Hant'));
+ select.innerHTML='<option value="">只記錄國家／地區</option>'+options.map(n=>`<option value="${esc(n)}">${esc(coupleGeoRegionName12(key,n))}</option>`).join('');
+ if(options.includes(selected))select.value=selected;
+ select.disabled=!options.length;
+ if(!options.length&&selected){const opt=document.createElement('option');opt.value=selected;opt.textContent=selected;select.append(opt);select.value=selected;select.disabled=false}
+}
+function coupleSetPoint11(lat,lng,_zoom=false,location=null){
+ lng=((Number(lng)+180)%360+360)%360-180;lat=Number(lat);if(!validPoint({lat,lng}))return;
+ couplePickerPoint11={lat,lng};const f=$('#coupleForm10'),geo=window.COUPLE_GEO12;
+ const key=geo?coupleGeoCountryKey12({country:coupleFormCountry11(f),lat,lng},geo):'',region=geo?(coupleGeoRegion12(couplePickerPoint11,geo.regions[key]||[])||coupleSearchRegion12(key,location,geo.regions[key]||[])):'';
+ coupleRegionOptions12(f,region);
+ coupleMapStatus11(region?'已辨識：'+coupleGeoRegionName12(key,region):'已找到位置；若未識別行政區，仍可自行選擇。');
+}
+function coupleClearPoint11(){couplePickerPoint11=null;coupleMapStatus11('可選擇行政區，或搜尋地名帶入。')}
+function coupleRegionChanged12(){couplePickerPoint11=null;const f=$('#coupleForm10');const selected=f.elements.regionSelect.selectedOptions?.[0]?.textContent;coupleMapStatus11(f.elements.regionSelect.value?'已選擇：'+selected:'只記錄國家／地區')}
+function coupleCountryChanged11(){
+ const f=$('#coupleForm10');if(!f)return;const custom=f.elements.countrySelect.value==='__other__';
+ $('#coupleOtherCountry11').hidden=!custom;
+ ++coupleSearchSerial11;$('#coupleResults11').replaceChildren();f.querySelector('[data-couple-search]').disabled=false;
+ coupleClearPoint11();coupleRegionOptions12(f);
+}
+function initCouplePicker11(f,r){
+ // A location name can be saved against the administrative area directly; no pin picker is shown.
+ const apply=()=>{if($('#coupleForm10')!==f)return;coupleRegionOptions12(f,r.region12||'');if(validPoint(r)){coupleSetPoint11(r.lat,r.lng);if(!f.elements.regionSelect.value&&r.region12){coupleRegionOptions12(f,r.region12);coupleMapStatus11('已選擇行政區')}}else if(r.region12)coupleMapStatus11('已選擇行政區')};
+ if(window.COUPLE_GEO12)apply();else loadCoupleGeo12().then(apply).catch(()=>{if($('#coupleForm10')===f)coupleMapStatus11('行政區資料暫時無法載入，仍可儲存地點名稱。')});
+}
+async function searchCouplePlace11(){
+ const f=$('#coupleForm10'),out=$('#coupleResults11');if(!f||!out)return;
+ const input=f.elements.lookup||f.elements.name,q=input.value.trim(),country=coupleFormCountry11(f),code=countryInfo(country)?.code||'',button=f.querySelector('[data-couple-search]');
+ if(!q){out.textContent='請先輸入地點名稱。';return}
+ const seq=++coupleSearchSerial11,current=()=>seq===coupleSearchSerial11&&out.isConnected&&input.value.trim()===q&&coupleFormCountry11(f)===country;
+ button.disabled=true;out.textContent='搜尋中…';
+ try{
+  const point=coordinateInput(q);
+  if(point){if(current()){coupleSetPoint11(point.lat,point.lng,true);if(point.name)input.value=point.name;out.replaceChildren()}return}
+  let results=[];
+  const terms=locationQueries(q);
+  if(code==='JP'){
+   const jpChars={'淺':'浅','龜':'亀','澀':'渋','廣':'広','國':'国','區':'区','縣':'県','驛':'駅','濱':'浜','澤':'沢','戶':'戸','體':'体'};
+   const local=q.replace(/[淺龜澀廣國區縣驛濱澤戶體]/g,m=>jpChars[m]);if(!terms.includes(local))terms.push(local);
+  }
+  for(const term of terms){
+   if(!current())return;
+   results=await photonSearch(!code&&country?country+' '+term:term,code);
+   if(results.length)break;
+  }
+  if(!current())return;
+  out.replaceChildren();
+  if(!results.length){out.textContent='沒有符合的地點，可以手動選擇行政區後儲存。';return}
+  for(const x of results){
+   const b=document.createElement('button');b.type='button';b.className='place-result87';b.textContent=x.address;
+   b.onclick=()=>{
+    if(!current())return;
+    if(!country){const resolved=coupleCountry11(countryInfo(x.code)?x.code:(x.country||x.code));if(countryRows.some(r=>r[2]===resolved)){f.elements.countrySelect.value=resolved;}else if(resolved){f.elements.countrySelect.value='__other__';f.elements.countryOther.value=resolved;$('#coupleOtherCountry11').hidden=false;}}
+    input.value=x.name;coupleSetPoint11(x.lat,x.lng,true,x);out.replaceChildren();
+   };out.append(b);
+  }
+ }catch{if(current())out.textContent='地點搜尋暫時無法連線，可以手動選擇行政區。'}
+ finally{if(seq===coupleSearchSerial11&&out.isConnected){button.disabled=false;if(!current()&&out.textContent==='搜尋中…')out.replaceChildren()}}
+}
+function coupleEditEntry10(id,seed=null){
  const p=shownCouple10(),old=id?coupleEntryForView10(id):null,k=old?.kind||path[1];if(!p||!coupleKinds10[k]||(id&&!old))return;
- const r=old?coupleEntryView10(old):{},linked=!!(old&&coupleTrip10(old));
- let fields=linked?`<div class="couple-linked10"><b>${esc(r.name)}</b><small>${esc([dateDisplay10(r.date),r.place].filter(Boolean).join(' · '))}</small><p class="muted">名稱與日期來自旅遊紀錄。</p></div>`:coupleField10('name',k==='first'?'第一次做的事':k==='places'?'名稱／地點':'名稱',r.name||'','text','required maxlength="180"')+coupleField10('date','日期',r.date||todayLife(),'date','required min="1900-01-01"')+coupleField10('place','地點（選填）',r.place||'','text','maxlength="200"');
- if(k==='places')fields+=`<label>地圖座標（選填）<input name="coordinates" value="${validPoint(r)?esc(r.lat+', '+r.lng):''}" placeholder="22.4950, 120.4533" inputmode="text"></label><small class="muted">可從 Google 地圖複製緯度、經度。</small>`;
- fields+=`<label>備註（選填）<textarea name="note" rows="2">${esc(r.note)}</textarea></label>`;
- const title=old?'編輯記錄':k==='places'?'新增地點':k==='first'?'新增第一次':'新增回憶';
+ const r=old?coupleEntryView10(old):{name:seed?.name||'',region12:seed?.region||''},linked=!!(old&&coupleTrip10(old)),isPlace=k==='places';
+ let fields='';
+ if(isPlace){
+  const country=old?(coupleGeoCountryName12(window.COUPLE_GEO12?coupleGeoCountryKey12(r,window.COUPLE_GEO12):'')||coupleEntryCountry11(r)):seed?.country||coupleGeoCountryName12(coupleWorldCountry12)||path[2];
+  fields=(linked?`<div class="couple-linked10"><b>${esc(r.name)}</b><small>${esc([dateDisplay10(r.date),r.place].filter(Boolean).join(' · '))}</small></div>`:'')+coupleCountrySelect11(country)+
+   `<label for="coupleSearchInput11">${linked?'搜尋地點':'地點名稱'}</label><div class="line"><input id="coupleSearchInput11" class="search-place11" name="${linked?'lookup':'name'}" value="${esc(linked?(r.place||r.name):r.name||'')}" placeholder="例如：頭城、竹北、亀有" ${linked?'':'required'} maxlength="180" onkeydown="if(event.key==='Enter'){event.preventDefault();searchCouplePlace11()}" oninput="++coupleSearchSerial11;document.getElementById('coupleResults11').replaceChildren();this.form.querySelector('[data-couple-search]').disabled=false"><button type="button" class="add94" data-couple-search onclick="searchCouplePlace11()">搜尋</button></div>
+    <div id="coupleResults11" aria-live="polite"></div><label>行政區（選填）<select name="regionSelect" onchange="coupleRegionChanged12()"><option value="">只記錄國家／地區</option></select></label><div class="couple-place-status11"><span id="couplePointStatus11" aria-live="polite">可選擇行政區，或搜尋地名帶入。</span></div>
+    <details ${r.note||(!linked&&r.date)?'open':''}><summary>日期與備註（選填）</summary>${linked?'':coupleField10('date','去過的日期',r.date||'','date','min="1900-01-01"')}<label>備註<textarea name="note" rows="2">${esc(r.note)}</textarea></label></details>`;
+ }else fields=coupleField10('name',k==='first'?'第一次做的事':'名稱',r.name||'','text','required maxlength="180"')+coupleField10('date','日期',r.date||todayLife(),'date','required min="1900-01-01"')+coupleField10('place','地點（選填）',r.place||'','text','maxlength="200"')+`<label>備註（選填）<textarea name="note" rows="2">${esc(r.note)}</textarea></label>`;
+ const title=old?'編輯記錄':isPlace?'新增去過的地方':k==='first'?'新增第一次':'新增回憶';
  const f=coupleForm10(title,fields,'儲存');
+ if(isPlace){const d=$('#dlg');d.className='full84 wish93 couple-place-dialog11';f.classList.add('couple-place-form11');wishViewport96();initCouplePicker11(f,r)}
  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const next={...old,id:old?.id||uid(),profileId:p.id,kind:k,created:old?.created||Date.now(),note:d.note.trim()};
- if(!linked){next.name=d.name.trim();next.date=d.date;next.place=d.place.trim();if(!next.name||!Number.isFinite(dateStamp10(next.date)))return alert('請填寫名稱及正確日期。')}
- if(k==='places'){const coords=d.coordinates.trim();if(coords){const a=coords.split(/[,，\s]+/);if(a.length!==2||a.some(v=>!v||!/^[-+]?\d+(?:\.\d+)?$/.test(v))||!validPoint({lat:Number(a[0]),lng:Number(a[1])}))return alert('請輸入正確的緯度、經度，例如 22.4950, 120.4533');next.lat=Number(a[0]);next.lng=Number(a[1])}else{delete next.lat;delete next.lng}}
- if(old)db.coupleEntries=coupleEntries10().map(e=>e.id===old.id?next:e);else(db.coupleEntries??=[]).push(next);recordSave();closeD();render()}
+  if(!linked){next.name=d.name.trim();next.date=d.date||'';if(!isPlace)next.place=d.place.trim();if(!next.name||(!isPlace&&!Number.isFinite(dateStamp10(next.date)))||(next.date&&!Number.isFinite(dateStamp10(next.date))))return alert('請填寫名稱及正確日期。')}
+  if(isPlace){
+   const country=coupleFormCountry11(f);if(!country)return alert('請選擇或輸入國家／地區。');
+   next.country=country;
+   if(d.regionSelect)next.region12=d.regionSelect;else delete next.region12;
+   if(couplePickerPoint11){Object.assign(next,couplePickerPoint11)}else{delete next.lat;delete next.lng}
+   /* Map selection is stored as an optional coordinate; the footprint display uses administrative areas. */
+  }
+  if(old)db.coupleEntries=coupleEntries10().map(e=>e.id===old.id?next:e);else(db.coupleEntries??=[]).push(next);recordSave();closeD();render();
+ };
 }
 function coupleDetail10(id){
  const e=coupleEntryForView10(id);if(!e)return;const r=coupleEntryView10(e),trip=coupleTrip10(e);
- modal(`<div class="line"><h2>${esc(r.name)}</h2><button class="plain" aria-label="關閉" onclick="closeD()">✕</button></div>${[['日期',[dateDisplay10(r.date),r.end&&r.end!==r.date?dateDisplay10(r.end):''].filter(Boolean).join(' – ')],['地點',r.place],['備註',r.note]].filter(x=>x[1]).map(([label,v])=>`<label>${label}</label><div class="life-note">${esc(v)}</div>`).join('')}
+ modal(`<div class="line"><h2>${esc(r.name)}</h2><button class="plain" aria-label="關閉" onclick="closeD()">✕</button></div>${[['日期',[dateDisplay10(r.date),r.end&&r.end!==r.date?dateDisplay10(r.end):''].filter(Boolean).join(' – ')],['國家／地區',e.kind==='places'?coupleCountryLabel11(coupleEntryCountry11(r)):''],['地點',r.place],['備註',r.note]].filter(x=>x[1]).map(([label,v])=>`<label>${label}</label><div class="life-note">${esc(v)}</div>`).join('')}
  ${trip?`<button class="settingrow couple-source10" data-id="${esc(trip.id)}" onclick="recordDetail(this.dataset.id)">查看原旅遊紀錄<span>›</span></button>`:e.tripId?'<p class="muted">原旅遊紀錄已移除，保留連結時的資料。</p>':''}
- ${e.kind==='places'?`<p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(validPoint(e)?e.lat+','+e.lng:[r.place,r.name].filter(Boolean).join(' '))}">Google 地圖</a></p>`:''}
- <button class="primary84 couple-detail-edit10" data-id="${esc(id)}" onclick="coupleEditEntry10(this.dataset.id)">編輯</button>`,'full84')
+ ${e.kind==='places'?`<p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(validPoint(e)?e.lat+','+e.lng:[coupleCountry11(r.country),r.place,r.name].filter(Boolean).join(' '))}">Google 地圖</a></p>`:''}
+ <button class="primary84 couple-detail-edit10" data-id="${esc(id)}" onclick="coupleEditEntry10(this.dataset.id)">編輯</button>${e.kind==='places'?`<button class="plain danger84" style="display:block;margin:12px auto 0;min-height:44px" data-id="${esc(id)}" onclick="coupleDeleteEntry10(this.dataset.id)">${e.tripId?'移除旅遊連結':'刪除記錄'}</button>`:''}`,'full84')
 }
 function coupleEntryMenu10(id){
  const e=coupleEntryForView10(id);if(!e)return;modal(`<div class="handle84"></div><h2 class="center84">${esc(coupleEntryView10(e).name)}</h2><button class="settingrow" data-id="${esc(id)}" onclick="coupleEditEntry10(this.dataset.id)">編輯</button><button class="settingrow danger84" data-id="${esc(id)}" onclick="coupleDeleteEntry10(this.dataset.id)">${e.tripId?'移除旅遊連結':'刪除記錄'}</button><button class="cancel84" onclick="closeD()">取消</button>`,'sheet84')
@@ -681,14 +869,127 @@ function coupleDeleteEntry10(id){
  const e=coupleEntryForView10(id);if(!e||!confirm(e.tripId?'從我們移除此旅遊連結？原旅遊紀錄不會刪除。':'確定刪除這筆記錄？'))return;
  db.coupleEntries=coupleEntries10().filter(x=>x.id!==id);recordSave();closeD();render()
 }
-function coupleMap10(){
- const p=shownCouple10();if(!p||!$('#map'))return;const a=coupleRows10(p,'places').filter(validPoint);
- if(!window.L){$('#map').textContent='地圖載入失敗，請確認網路。';return}
- if(!a.length){$('#map').innerHTML='<div class="empty">尚未設定地點座標</div>';return}
- map=L.map('map',{minZoom:1,maxZoom:19}).setView([25,130],4);addBrightBasemap89(map);const groups=new Map();
- a.forEach(e=>{const k=e.lat+','+e.lng;groups.set(k,[...(groups.get(k)||[]),e])});
- groups.forEach(g=>{const e=g[0],icon=L.divIcon({className:'travel-pin',html:mapPin88(['📍'],g.length),iconSize:[36,42],iconAnchor:[18,40],popupAnchor:[0,-37]});L.marker([e.lat,e.lng],{icon}).addTo(map).bindPopup(g.map(r=>`<b>${esc(r.name)}</b><br>${esc(dateDisplay10(r.date))}<br><a data-id="${esc(r.id)}" onclick="coupleDetail10(this.dataset.id)">查看記錄</a> · <a href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}" target="_blank" rel="noopener noreferrer">Google Maps</a>`).join('<hr>'))});map.fitBounds(a.map(e=>[e.lat,e.lng]),{maxZoom:14,padding:[25,25]})
+let coupleWorldCountry12='',coupleGeoPromise12=null;
+const coupleGeoNames12=new Map(),coupleGeoNameIndex12=new WeakMap();
+const coupleCountryColors12={visited:'#bb806f',unvisited:'#e7e0d6',border:'#fffcf7'};
+const twNames12={'Changhua':'彰化縣','Chiayi':'嘉義縣','Chiayi City':'嘉義市','Hsinchu':'新竹縣','Hsinchu City':'新竹市','Hualien':'花蓮縣','Kaohsiung City':'高雄市','Keelung City':'基隆市','Kinmen':'金門縣','Miaoli':'苗栗縣','Nantou':'南投縣','New Taipei City':'新北市','Penghu':'澎湖縣','Pingtung':'屏東縣','Taichung City':'台中市','Tainan City':'台南市','Taipei City':'台北市','Taitung':'台東縣','Taoyuan':'桃園市','Yilan':'宜蘭縣','Yunlin':'雲林縣'};
+const jpNames12={'Aichi':'愛知縣','Akita':'秋田縣','Aomori':'青森縣','Chiba':'千葉縣','Ehime':'愛媛縣','Fukui':'福井縣','Fukuoka':'福岡縣','Fukushima':'福島縣','Gifu':'岐阜縣','Gunma':'群馬縣','Hiroshima':'廣島縣','Hokkaidō':'北海道','Hyōgo':'兵庫縣','Ibaraki':'茨城縣','Ishikawa':'石川縣','Iwate':'岩手縣','Kagawa':'香川縣','Kagoshima':'鹿兒島縣','Kanagawa':'神奈川縣','Kumamoto':'熊本縣','Kyōto':'京都府','Kōchi':'高知縣','Mie':'三重縣','Miyagi':'宮城縣','Miyazaki':'宮崎縣','Nagano':'長野縣','Nagasaki':'長崎縣','Nara':'奈良縣','Niigata':'新潟縣','Okayama':'岡山縣','Okinawa':'沖繩縣','Saga':'佐賀縣','Saitama':'埼玉縣','Shiga':'滋賀縣','Shimane':'島根縣','Shizuoka':'靜岡縣','Tochigi':'栃木縣','Tokushima':'德島縣','Tokyo':'東京都','Tottori':'鳥取縣','Toyama':'富山縣','Wakayama':'和歌山縣','Yamagata':'山形縣','Yamaguchi':'山口縣','Yamanashi':'山梨縣','Ōita':'大分縣','Ōsaka':'大阪府'};
+function coupleGeoRegionName12(key,name){return (key==='TW'?twNames12[name]:key==='JP'?jpNames12[name]:'')||name}
+function coupleGeoCountryName12(key){
+ if(!key)return '';
+ if(coupleGeoNames12.has(key))return coupleGeoNames12.get(key);
+ const info=countryRows.find(r=>r[0]===key);let label=info?.[2];
+ const f=window.COUPLE_GEO12?.countries.features.find(q=>q.properties.key===key);
+ if(!label&&/^[A-Z]{2}$/.test(key)){try{label=new Intl.DisplayNames(['zh-TW'],{type:'region'}).of(key)}catch{}}
+ label=label||f?.properties.name||key;coupleGeoNames12.set(key,label);return label;
 }
+function loadCoupleGeo12(){
+ if(window.COUPLE_GEO12)return Promise.resolve(window.COUPLE_GEO12);
+ if(!coupleGeoPromise12)coupleGeoPromise12=new Promise((resolve,reject)=>{
+  const el=document.createElement('script');el.src='./couple-map-data.js';el.async=true;
+  const timeout=setTimeout(()=>{el.remove();reject(Error('地圖資料載入逾時'))},12000);
+  el.onload=()=>{clearTimeout(timeout);window.COUPLE_GEO12?resolve(window.COUPLE_GEO12):reject(Error('地圖資料格式錯誤'))};
+  el.onerror=()=>{clearTimeout(timeout);el.remove();reject(Error('地圖資料載入失敗'))};document.head.append(el)
+ }).catch(e=>{coupleGeoPromise12=null;throw e});
+ return coupleGeoPromise12;
+}
+function coupleInsideRing12(x,y,ring){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const a=ring[i],b=ring[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+ }
+ return inside;
+}
+function coupleInsideFeature12(row,f){
+ if(!validPoint(row))return false;const x=row.lng,y=row.lat,b=f.bbox,g=f.geometry;
+ if(b&&(x<b[0]||x>b[2]||y<b[1]||y>b[3]))return false;
+ const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+ return polys.some(poly=>poly.length&&coupleInsideRing12(x,y,poly[0])&&!poly.slice(1).some(ring=>coupleInsideRing12(x,y,ring)));
+}
+function coupleGeoCountryKey12(row,data){
+ const raw=coupleEntryCountry11(row);
+ if(raw!==COUPLE_UNKNOWN11){
+  let names=coupleGeoNameIndex12.get(data);
+  if(!names){
+   names=new Map();
+   for(const f of data.countries.features){const k=f.properties.key;for(const n of [k,f.properties.name,coupleGeoCountryName12(k)])names.set(countryKey(n),k)}
+   coupleGeoNameIndex12.set(data,names);
+  }
+  const key=names.get(countryKey(countryInfo(raw)?.code||raw));if(key)return key;
+ }
+ if(validPoint(row)){const f=data.countries.features.find(q=>coupleInsideFeature12(row,q));if(f)return f.properties.key}
+ return '';
+}
+function coupleSearchRegion12(key,location,features){
+ if(!location)return '';
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/臺/g,'台').replace(/県/g,'縣').replace(/広/g,'廣').replace(/沢/g,'澤').replace(/\s+/g,'').toLowerCase();
+ for(const raw of [location.state,location.county,location.city,location.district]){
+  if(!raw)continue;const q=norm(raw);
+  const found=features.find(f=>q===norm(f.properties.name)||q===norm(coupleGeoRegionName12(key,f.properties.name)));
+  if(found)return found.properties.name;
+ }
+ return '';
+}
+function coupleGeoRegion12(row,features){
+ if(validPoint(row)){const f=features.find(f=>coupleInsideFeature12(row,f));if(f)return f.properties.name}
+ return features.some(f=>f.properties.name===row.region12)?row.region12:'';
+}
+function coupleGeoIndex12(rows,data){
+ const byCountry=new Map(),unknown=[];
+ for(const row of rows){const key=coupleGeoCountryKey12(row,data);if(!key){unknown.push(row);continue}const a=byCountry.get(key)||[];a.push(row);byCountry.set(key,a)}
+ return {byCountry,unknown};
+}
+function coupleWorldFit12(owner){
+ owner.fitBounds([[-85,-179.9],[84,179.9]],{padding:[7,7],animate:false,maxZoom:2});
+}
+function coupleWorldControls12(ctx){
+ const selected=ctx.selected,select=$('#coupleWorldSelect12'),count=$('#coupleWorldCount12'),hint=$('#coupleWorldHint12'),info=$('#coupleWorldInfo12'),unknown=$('#coupleWorldUnknown12'),reset=$('#coupleWorldReset12');
+ const keys=[...new Set([...ctx.byCountry.keys(),...(selected?[selected]:[])])].sort((a,b)=>coupleGeoCountryName12(a).localeCompare(coupleGeoCountryName12(b),'zh-Hant'));
+ select.innerHTML='<option value="">世界全圖</option>'+keys.map(k=>`<option value="${esc(k)}">${esc(coupleGeoCountryName12(k))}</option>`).join('');select.value=selected||'';
+ count.textContent=selected?coupleGeoCountryName12(selected)+' · '+(ctx.byCountry.get(selected)||[]).length+' 個地方':ctx.byCountry.size+' 個國家／地區 · '+ctx.rows.length+' 個地方';
+ hint.textContent=selected?'點選色塊查看足跡或新增地點':'點選國家查看地區';
+ info.hidden=!selected;reset.hidden=!selected;unknown.hidden=!ctx.unknown.length;unknown.textContent='未分類 '+ctx.unknown.length;
+}
+function coupleSelectCountry12(key=''){
+ const owner=map,ctx=owner?._coupleCtx12;if(!ctx)return;
+ const chosen=ctx.data.countries.features.find(f=>f.properties.key===key);
+ if(!chosen)key='';
+ coupleWorldCountry12=key;ctx.selected=key;
+ if(ctx.regionLayer){owner.removeLayer(ctx.regionLayer);ctx.regionLayer=null}
+ ctx.countryLayer.setStyle(f=>({fillColor:key===f.properties.key?coupleCountryColors12.unvisited:ctx.byCountry.has(f.properties.key)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:coupleCountryColors12.border,weight:.85,fillOpacity:1,opacity:1}));
+ if(!key){coupleWorldFit12(owner);coupleWorldControls12(ctx);return}
+ const features=ctx.data.regions[key]||[],rows=ctx.byCountry.get(key)||[],byRegion=new Map();
+ for(const r of rows){const name=coupleGeoRegion12(r,features);if(name)byRegion.set(name,[...(byRegion.get(name)||[]),r])}
+ if(features.length){
+  ctx.regionLayer=L.geoJSON({type:'FeatureCollection',features},{renderer:ctx.renderer,style:f=>({fillColor:byRegion.has(f.properties.name)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:'#fffaf5',weight:1.15,fillOpacity:1,opacity:1}),onEachFeature:(f,layer)=>{
+   layer.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);coupleSheet12(coupleGeoRegionName12(key,f.properties.name),byRegion.get(f.properties.name)||[],key,f.properties.name)});
+  }}).addTo(owner);
+ }
+ const layer=ctx.countryByKey.get(key);if(layer)owner.fitBounds(layer.getBounds(),{padding:[18,18],animate:false,maxZoom:9});
+ coupleWorldControls12(ctx);
+}
+async function coupleMap10(){
+ const p=shownCouple10(),host=$('#map');if(!p||!host)return;
+ const rows=coupleRows10(p,'places');
+ function failed(){if(host.isConnected)host.innerHTML='<div class="couple-map-error12">地圖暫時無法載入。<p><button type="button" onclick="drawBody()">重新載入</button></p><button type="button" onclick="coupleUnknown12()">查看或管理已儲存的地點</button></div>'}
+ if(!window.L){failed();return}
+ try{
+  const data=await loadCoupleGeo12();
+  if(!host.isConnected||page!=='records'||cat!==COUPLE10||path[1]!=='places'||shownCouple10()?.id!==p.id)return;
+  host.replaceChildren();
+  // Equirectangular projection draws an unfolded world with a 2:1 aspect ratio. No tiles, no markers, no paid map API.
+  map=L.map(host,{crs:L.CRS.EPSG4326,minZoom:-3,maxZoom:13,zoomSnap:.1,zoomDelta:1,worldCopyJump:false,scrollWheelZoom:false,maxBounds:[[-90,-180],[90,180]],maxBoundsViscosity:1});
+  const owner=map;coupleWorldFit12(owner);
+  const ctx={data,rows,...coupleGeoIndex12(rows,data),selected:'',countryByKey:new Map(),renderer:L.canvas({padding:.35}),regionLayer:null};owner._coupleCtx12=ctx;
+  ctx.countryLayer=L.geoJSON(data.countries,{renderer:ctx.renderer,style:f=>({fillColor:ctx.byCountry.has(f.properties.key)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:coupleCountryColors12.border,weight:.85,fillOpacity:1,opacity:1}),onEachFeature:(f,layer)=>{
+   ctx.countryByKey.set(f.properties.key,layer);
+   layer.on('click',()=>coupleSelectCountry12(f.properties.key))
+  }}).addTo(owner);
+  owner.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>');
+  if(coupleWorldCountry12)coupleSelectCountry12(coupleWorldCountry12);else coupleWorldControls12(ctx);
+ }catch(e){console.warn('Footprint map:',e);if(map?._coupleCtx12){map.remove();map=null}failed()}
+}
+
 // Refresh the count if the app stays open across midnight; never disturb a form.
 let coupleDay10=todayLife();
 function refreshCoupleDay10(){
