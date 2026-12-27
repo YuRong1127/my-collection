@@ -249,6 +249,19 @@ header .add94:hover::before,.line>.add94[aria-label="新增分類"]:hover::befor
 .access-panel107 .primary84{margin-top:14px;width:100%}
 .access-panel107 .settingrow{justify-content:center;text-align:center;margin-top:8px}
 .access-lock107{display:none}
+
+/* Footprint: one compact navigation row, no stacked native selects. */
+.map-nav-bar18{justify-content:flex-start;align-items:center;gap:10px;min-height:34px;margin-bottom:8px}
+.map-nav-trigger18{display:inline-flex;align-items:center;gap:7px;max-width:68%;padding:6px 8px 6px 0;color:#71594d;background:transparent;font-size:14px;font-weight:600;white-space:normal;text-align:left;min-height:40px}
+.map-nav-trigger18::after{content:"";flex:0 0 6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-4px 2px 0}
+.map-nav-trigger18:hover,.map-nav-trigger18:active{background:transparent}
+.map-nav-trigger18:focus-visible{outline:2px solid #c7a08f;outline-offset:1px}
+.map-nav-bar18 #coupleWorldCount12{margin-left:auto;font-size:12px;white-space:nowrap}
+.map-nav-sheet18 .map-nav-search18{width:100%;margin:8px 0 12px}
+.map-nav-list18{max-height:48vh;overflow:auto}
+.map-nav-list18 .map-nav-option18[hidden]{display:none}
+.map-nav-list18 .map-nav-option18{min-height:44px;text-align:left}
+.map-nav-country18{margin:6px 0 5px;color:#96725f}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog><div id="returnToast" role="status" hidden></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud.js?v=10.7"></script><script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);const defaults=[['travel','旅遊','Travel','✈️'],['shopping','購物','Shopping','🛍️'],['food','食譜','Recipes','🍳'],['fashion','穿搭','Fashion','👗'],['life','生活','Lifestyle','🏠'],['other','其他','Others','📁']].map(([id,name,en,icon])=>({id,name,en,icon}));let db={cats:JSON.parse(JSON.stringify(defaults)),items:[]};let mapKind='';let page='home',cat='',path=[],query='',sort='new',mode='list',filter='',platformFilter='',map=null,selected=new Set();const save=()=>persistDb107(db);// Country display and search aliases do not modify stored folder names.
 const countryRows=[
@@ -568,7 +581,7 @@ function pickAdd8(){let {c,p}=pick8,n=$('#picker84 .newpick').value.trim();if(!n
 function pickChoose8(){let {f,c,p}=pick8;f.cat.value=c;f.sub.value=p.join('/');f.querySelector('.picklabel').innerHTML=`<span>${esc(p.at(-1)||cname(c))}</span><small>${esc(c&&p.length?[cname(c),...p].join(' › '):'')}　›</small>`;cancelPicker84();if(f.id==='editform')fields();if(f.id==='move84')f.requestSubmit()}
 function itemMenu8(id){let x=db.items.find(y=>y.id===id);modal(`<div class="handle84"></div><h2 class="center84">收藏操作</h2><p class="muted center84">${esc(x?.title)}</p><button class="settingrow" onclick="edit('${id}')">編輯收藏</button><button class="settingrow" onclick="move84('${id}')">移動分類</button><button class="settingrow danger84" onclick="del('${id}')">刪除收藏</button><button class="cancel84" onclick="closeD()">取消</button>`,'sheet84')}
 function move84(id){let x=db.items.find(y=>y.id===id);modal(`<form id="move84">${pickerField8(x.cat,x.path||[])}</form>`,'full84');let f=$('#move84');f.onsubmit=e=>{e.preventDefault();x.cat=f.cat.value;x.path=x.cat?splitPath(f.sub.value):[];save();closeD();render()};openPicker8(f)}
-function edit(id){let x=db.items.find(y=>y.id===id)||{cat:page==='category'?cat:page==='pending'?'':lastCat8,path:page==='category'?path:page==='pending'?[]:lastPath8,title:'',url:''};modal(`<form id="editform"><div class="line"><h2>${id?'編輯':'新增'}收藏</h2><button class="plain" type="button" onclick="closeD()">✕</button></div><label>收藏連結</label><input name="url" type="url" required value="${esc(x.url)}" placeholder="https://..."><label>標題（選填）</label><input name="title" value="${esc(x.title)}"><label>收藏位置</label>${pickerField8(x.cat,x.path||[])}<label>個人筆記（選填）</label><textarea name="note" rows="2">${esc(x.note)}</textarea><details><summary>更多選填資訊</summary><label>類別／標籤</label><input name="kind" value="${esc(x.kind)}"><label>封面圖片網址（選填）</label><input name="cover" type="url" value="${esc(x.cover)}"><div id="fields"></div></details><div class="foot84"><button class="primary84" type="submit">${id?'儲存變更':'儲存收藏'}</button>${!id?`<button class="plain" type="button" onclick="quickPending()">先放入待整理</button>`:''}</div></form>`,'full84');window.fields=()=>{let f=$('#editform'),t=f.cat.value==='travel';if(f.place)return;$('#fields').innerHTML=t?`<label>搜尋景點／店家</label><div class="line"><input name="place" value="${esc(x.place)}" placeholder="店名、景點或地址" onkeydown="if(event.key==='Enter'){event.preventDefault();placeSearch()}" oninput="document.getElementById('placeResults').textContent=''"><button type="button" data-place-search onclick="placeSearch()">搜尋</button></div><div id="placeResults" aria-live="polite"></div><small>地點資料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · Photon</small><label>地圖座標（選填）</label><div class="line"><input name="lat" type="number" step="any" min="-90" max="90" placeholder="緯度" value="${esc(x.lat)}"><input name="lng" type="number" step="any" min="-180" max="180" placeholder="經度" value="${esc(x.lng)}"></div><small>可直接將 Google Maps 的座標（緯度, 經度）貼到搜尋欄。</small>`:''};fields();$('#editform').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let u;try{u=new URL(d.url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('請輸入有效的 HTTP 或 HTTPS 網址');return}if(db.items.some(y=>y.id!==id&&canonical(y.url)===canonical(u.href))&&!confirm('此連結已收藏，仍要儲存？'))return;let y={...x,id:id||uid(),url:u.href,title:d.title.trim()||platform(u.href),cat:d.cat,path:d.cat?splitPath(d.sub):[],kind:d.kind,note:d.note,place:d.cat==='travel'?(d.place||'').trim():'',cover:coverURL(d.cover),created:x.created||Date.now()};if(d.cat==='travel'&&d.lat&&d.lng){y.lat=Number(d.lat);y.lng=Number(d.lng)}else{delete y.lat;delete y.lng}db.items=db.items.filter(z=>z.id!==id);db.items.push(y);lastCat8=y.cat;lastPath8=y.path;save();closeD();render()}}function quickPending(){let f=$('#editform');if(!f.reportValidity())return;let u;try{u=new URL(f.url.value);if(!['http:','https:'].includes(u.protocol))throw 0}catch{return alert('請輸入有效網址')}if(db.items.some(x=>canonical(x.url)===canonical(u.href)))return alert('此連結已收藏');db.items.push({id:uid(),url:u.href,title:f.title.value.trim()||platform(u.href),cat:'',path:[],kind:f.kind.value,note:f.note.value,cover:coverURL(f.cover.value),created:Date.now()});save();closeD();go('pending')}function del(id){if(confirm('確定刪除收藏？')){db.items=db.items.filter(x=>x.id!==id);save();closeD();render()}}function settings84(){if(cat==='recordmanage')return recordManage();if(cat==='data')return `<p class="muted">備份與還原</p><div class="panel compact">${[['匯出 JSON','backup()'],['匯出 CSV','csv()'],['匯入資料','importDialog()'],['加入示範資料','demo()']].map(([n,a])=>`<button class="settingrow" onclick="${a}">${n}<span>›</span></button>`).join('')}</div>`;if(cat==='manage'){let id=path[0],p=path.slice(1),groups=id?childGroups(id,p):db.cats.map(x=>x.id);return `<div class="line"><small>${esc(id?[cname(id),...p].join(' / '):'點擊分類管理下一層')}</small><button class="add94" aria-label="新增分類" onclick="addManage84()"><span aria-hidden="true">＋</span> 新增</button></div><div class="panel compact">${groups.map(g=>`<div class="item"><button class="settingrow grow" data-g="${esc(g)}" onclick="go('settings','manage',[...path,this.dataset.g])">${!id?glyph(g):''}<span class="grow">${esc(id?g:cname(g))}</span><span>›</span></button><button class="plain" data-g="${esc(g)}" onclick="manageMenu84(this.dataset.g)">⋯</button></div>`).join('')||'<p class="muted">目前沒有子分類</p>'}</div>`}return `${cloudPanel()}<div class="panel compact"><button class="settingrow" onclick="go('settings','manage')">收藏分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','recordmanage')">紀錄分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','data')">資料管理<span>›</span></button></div><p class="muted">關於應用程式</p><div class="panel compact"><div class="settingrow">目前版本<span>V10.7</span></div></div>`}
+function edit(id){let x=db.items.find(y=>y.id===id)||{cat:page==='category'?cat:page==='pending'?'':lastCat8,path:page==='category'?path:page==='pending'?[]:lastPath8,title:'',url:''};modal(`<form id="editform"><div class="line"><h2>${id?'編輯':'新增'}收藏</h2><button class="plain" type="button" onclick="closeD()">✕</button></div><label>收藏連結</label><input name="url" type="url" required value="${esc(x.url)}" placeholder="https://..."><label>標題（選填）</label><input name="title" value="${esc(x.title)}"><label>收藏位置</label>${pickerField8(x.cat,x.path||[])}<label>個人筆記（選填）</label><textarea name="note" rows="2">${esc(x.note)}</textarea><details><summary>更多選填資訊</summary><label>類別／標籤</label><input name="kind" value="${esc(x.kind)}"><label>封面圖片網址（選填）</label><input name="cover" type="url" value="${esc(x.cover)}"><div id="fields"></div></details><div class="foot84"><button class="primary84" type="submit">${id?'儲存變更':'儲存收藏'}</button>${!id?`<button class="plain" type="button" onclick="quickPending()">先放入待整理</button>`:''}</div></form>`,'full84');window.fields=()=>{let f=$('#editform'),t=f.cat.value==='travel';if(f.place)return;$('#fields').innerHTML=t?`<label>搜尋景點／店家</label><div class="line"><input name="place" value="${esc(x.place)}" placeholder="店名、景點或地址" onkeydown="if(event.key==='Enter'){event.preventDefault();placeSearch()}" oninput="document.getElementById('placeResults').textContent=''"><button type="button" data-place-search onclick="placeSearch()">搜尋</button></div><div id="placeResults" aria-live="polite"></div><small>地點資料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · Photon</small><label>地圖座標（選填）</label><div class="line"><input name="lat" type="number" step="any" min="-90" max="90" placeholder="緯度" value="${esc(x.lat)}"><input name="lng" type="number" step="any" min="-180" max="180" placeholder="經度" value="${esc(x.lng)}"></div><small>可直接將 Google Maps 的座標（緯度, 經度）貼到搜尋欄。</small>`:''};fields();$('#editform').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let u;try{u=new URL(d.url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('請輸入有效的 HTTP 或 HTTPS 網址');return}if(db.items.some(y=>y.id!==id&&canonical(y.url)===canonical(u.href))&&!confirm('此連結已收藏，仍要儲存？'))return;let y={...x,id:id||uid(),url:u.href,title:d.title.trim()||platform(u.href),cat:d.cat,path:d.cat?splitPath(d.sub):[],kind:d.kind,note:d.note,place:d.cat==='travel'?(d.place||'').trim():'',cover:coverURL(d.cover),created:x.created||Date.now()};if(d.cat==='travel'&&d.lat&&d.lng){y.lat=Number(d.lat);y.lng=Number(d.lng)}else{delete y.lat;delete y.lng}db.items=db.items.filter(z=>z.id!==id);db.items.push(y);lastCat8=y.cat;lastPath8=y.path;save();closeD();render()}}function quickPending(){let f=$('#editform');if(!f.reportValidity())return;let u;try{u=new URL(f.url.value);if(!['http:','https:'].includes(u.protocol))throw 0}catch{return alert('請輸入有效網址')}if(db.items.some(x=>canonical(x.url)===canonical(u.href)))return alert('此連結已收藏');db.items.push({id:uid(),url:u.href,title:f.title.value.trim()||platform(u.href),cat:'',path:[],kind:f.kind.value,note:f.note.value,cover:coverURL(f.cover.value),created:Date.now()});save();closeD();go('pending')}function del(id){if(confirm('確定刪除收藏？')){db.items=db.items.filter(x=>x.id!==id);save();closeD();render()}}function settings84(){if(cat==='recordmanage')return recordManage();if(cat==='data')return `<p class="muted">備份與還原</p><div class="panel compact">${[['匯出 JSON','backup()'],['匯出 CSV','csv()'],['匯入資料','importDialog()'],['加入示範資料','demo()']].map(([n,a])=>`<button class="settingrow" onclick="${a}">${n}<span>›</span></button>`).join('')}</div>`;if(cat==='manage'){let id=path[0],p=path.slice(1),groups=id?childGroups(id,p):db.cats.map(x=>x.id);return `<div class="line"><small>${esc(id?[cname(id),...p].join(' / '):'點擊分類管理下一層')}</small><button class="add94" aria-label="新增分類" onclick="addManage84()"><span aria-hidden="true">＋</span> 新增</button></div><div class="panel compact">${groups.map(g=>`<div class="item"><button class="settingrow grow" data-g="${esc(g)}" onclick="go('settings','manage',[...path,this.dataset.g])">${!id?glyph(g):''}<span class="grow">${esc(id?g:cname(g))}</span><span>›</span></button><button class="plain" data-g="${esc(g)}" onclick="manageMenu84(this.dataset.g)">⋯</button></div>`).join('')||'<p class="muted">目前沒有子分類</p>'}</div>`}return `${cloudPanel()}<div class="panel compact"><button class="settingrow" onclick="go('settings','manage')">收藏分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','recordmanage')">紀錄分類管理<span>›</span></button><button class="settingrow" onclick="go('settings','data')">資料管理<span>›</span></button></div><p class="muted">關於應用程式</p><div class="panel compact"><div class="settingrow">目前版本<span>V10.8</span></div></div>`}
 function addManage84(){if(!path.length)return categoryEdit();let id=path[0],p=path.slice(1);modal(`<form id="manageform84"><h2>新增子分類</h2><input name="name" required placeholder="分類名稱"><div class="foot84"><button class="primary84">新增</button></div></form>`);$('#manageform84').onsubmit=e=>{e.preventDefault();let n=e.target.elements.name.value.trim();if(!n||n.includes('/')||childGroups(id,p).includes(n))return alert('名稱無效或已存在');let c=db.cats.find(x=>x.id===id);c.subpaths=[...(c.subpaths||[]),[...p,n]];save();closeD();render()}}
 function manageMenu84(g){let id=path[0];modal(`<div class="handle84"></div><h2 class="center84">${esc(id?g:cname(g))}</h2><button class="settingrow" data-g="${esc(g)}" onclick="renameManage84(this.dataset.g)">編輯分類</button>${(id||g!=='travel')?`<button class="settingrow danger84" data-g="${esc(g)}" onclick="deleteManage84(this.dataset.g)">刪除分類</button>`:''}<button class="cancel84" onclick="closeD()">取消</button>`,'sheet84')}
 function renameManage84(g){if(!path.length)return categoryEdit(g);let id=path[0],old=[...path.slice(1),g];modal(`<form id="rename84"><h2>編輯分類</h2><input name="name" required value="${esc(g)}"><div class="foot84"><button class="primary84">儲存</button></div></form>`);$('#rename84').onsubmit=e=>{e.preventDefault();let n=e.target.elements.name.value.trim();if(!n||n.includes('/')||(n!==g&&childGroups(id,old.slice(0,-1)).includes(n)))return alert('名稱無效或已存在');let change=p=>prefix(p,old)?[...old.slice(0,-1),n,...p.slice(old.length)]:p;let c=db.cats.find(x=>x.id===id);c.subpaths=(c.subpaths||[]).map(change);db.items.filter(x=>x.cat===id).forEach(x=>x.path=change(x.path||[]));save();closeD();render()}}
@@ -789,7 +802,7 @@ function coupleItemList11(a,k){
 function coupleList10(p,k){
  if(k!=='places')return coupleItemList11(coupleRows10(p,k),k);
  const a=coupleRows10(p,k),countries=new Set(a.map(coupleEntryCountry11).filter(c=>c!==COUPLE_UNKNOWN11));
- return `<section class="couple-world-wrap12"><div class="couple-world-bar12"><span id="coupleWorldCount12">${countries.size} 個國家／地區 · ${a.length} 個地方</span><select id="coupleWorldSelect12" class="couple-world-select12" aria-label="切換世界全圖與國家" onchange="coupleSelectCountry12(this.value)"><option value="">世界全圖</option></select></div><div class="couple-county-nav13" id="coupleCountyNav13" hidden><select id="coupleCountyFilter13" class="couple-world-select12" aria-label="選擇台灣縣市" onchange="coupleFocusCounty13(this.value)"><option value="">全台灣</option></select></div><div id="map" class="couple-world12" aria-label="一起去過的世界色塊地圖"><div class="couple-map-error12">地圖載入中…</div></div><div class="couple-world-legend12"><span><i class="couple-visited-swatch12"></i>去過</span><span><i class="couple-unvisited-swatch12"></i>未去過</span></div><div class="couple-map-foot12"><small id="coupleWorldHint12">${a.length?'點選國家查看地區':'點選地區或從右上角新增'}</small><button id="coupleWorldInfo12" type="button" class="plain" onclick="coupleCountryDetails12()" hidden>查看足跡</button><button id="coupleWorldReset12" type="button" class="plain" onclick="coupleSelectCountry12('')" hidden>世界全圖</button><button id="coupleTownUnassigned13" class="plain" type="button" onclick="coupleUnassignedTown13()" hidden>未指定鄉鎮</button><button id="coupleWorldUnknown12" class="plain" type="button" onclick="coupleUnknown12()" hidden>未分類</button></div></section>`;
+ return `<section class="couple-world-wrap12"><div class="couple-world-bar12 map-nav-bar18"><button id="coupleMapNav18" class="map-nav-trigger18" type="button" onclick="coupleNavMenu18()" aria-label="切換地圖區域" disabled>世界全圖</button><span id="coupleWorldCount12">${countries.size} 個國家／地區 · ${a.length} 個地方</span></div><div id="map" class="couple-world12" aria-label="一起去過的世界色塊地圖"><div class="couple-map-error12">地圖載入中…</div></div><div class="couple-world-legend12"><span><i class="couple-visited-swatch12"></i>去過</span><span><i class="couple-unvisited-swatch12"></i>未去過</span></div><div class="couple-map-foot12"><small id="coupleWorldHint12">${a.length?'點選國家查看地區':'點選地區或從右上角新增'}</small><button id="coupleWorldInfo12" type="button" class="plain" onclick="coupleCountryDetails12()" hidden>查看足跡</button><button id="coupleWorldReset12" type="button" class="plain" onclick="coupleSelectCountry12('')" hidden>世界全圖</button><button id="coupleTownUnassigned13" class="plain" type="button" onclick="coupleUnassignedTown13()" hidden>未指定鄉鎮</button><button id="coupleWorldUnknown12" class="plain" type="button" onclick="coupleUnknown12()" hidden>未分類</button></div></section>`;
 }
 function coupleSheet12(title,rows,key='',region='',town=''){
  const body=rows.map(e=>`<button class="couple-row10 record-entry15" data-id="${esc(e.id)}" onclick="coupleDetail10(this.dataset.id)">${recordStack15(e.name,recordDateRange15(e,dateDisplay10))}<span class="couple-chevron10">›</span></button>`).join('');
@@ -797,9 +810,9 @@ function coupleSheet12(title,rows,key='',region='',town=''){
 }
 function coupleCountryDetails12(){
  const ctx=map?._coupleCtx12,key=ctx?.selected;if(!ctx||!key)return;
- if(key==='TW'&&coupleWorldCounty13){
-  const county=coupleWorldCounty13,rows=(ctx.byCountry.get(key)||[]).filter(r=>coupleTaiwanCounty13(r,ctx.data)===county);
-  coupleSheet12(coupleGeoRegionName12('TW',county),rows,key,county);return;
+ if(['TW','JP'].includes(key)&&coupleWorldCounty13){
+  const county=coupleWorldCounty13,pref=key==='TW'?coupleTaiwanCounty13:japanPref18,rows=(ctx.byCountry.get(key)||[]).filter(r=>pref(r,ctx.data)===county);
+  coupleSheet12(coupleGeoRegionName12(key,county),rows,key,county);return;
  }
  coupleSheet12(coupleGeoCountryName12(key),ctx.byCountry.get(key)||[],key)
 }
@@ -808,13 +821,13 @@ function coupleUnknown12(){
  coupleSheet12('尚未分類的地點',ctx?ctx.unknown:coupleRows10(p,'places'))
 }
 function coupleAddArea12(key,region='',town=''){
- const f=key==='TW'?coupleTownByCode13(town,window.COUPLE_GEO12):null;
+ const f=key==='TW'?coupleTownByCode13(town,window.COUPLE_GEO12):key==='JP'?japanMunicipalByCode18(town,window.COUPLE_GEO12):null;
  coupleEditEntry10(null,{country:coupleGeoCountryName12(key),region:f?.properties.county||region,town:f?.properties.code||'',name:f?.properties.name||(region?coupleGeoRegionName12(key,region):'')})
 }
 function coupleUnassignedTown13(){
- const ctx=map?._coupleCtx12;if(!ctx||ctx.selected!=='TW')return;
- const list=(ctx.byCountry.get('TW')||[]).filter(r=>!coupleGeoTown13(r,ctx.data));
- coupleSheet12('尚未指定鄉鎮市區',list,'TW',coupleWorldCounty13);
+ const ctx=map?._coupleCtx12,key=ctx?.selected;if(!ctx||!['TW','JP'].includes(key))return;
+ const town=key==='TW'?coupleGeoTown13:japanMunicipality18,pref=key==='TW'?coupleTaiwanCounty13:japanPref18;
+ const list=(ctx.byCountry.get(key)||[]).filter(r=>!town(r,ctx.data)&&(!coupleWorldCounty13||pref(r,ctx.data)===coupleWorldCounty13));coupleSheet12(key==='TW'?'尚未指定鄉鎮市區':'尚未指定市區町村',list,key,coupleWorldCounty13)
 }
 function coupleAdd10(){
  const p=shownCouple10(),k=path[1];if(!p||!coupleKinds10[k])return;
@@ -858,18 +871,19 @@ function coupleRegionOptions12(f,selected='',town=''){
  const geo=window.COUPLE_GEO12,key=geo?coupleGeoCountryKey12({country:coupleFormCountry11(f)},geo):'',features=geo?.regions[key]||[];
  const options=(key==='TW'&&geo?.taiwanCounties?Object.keys(geo.taiwanCounties):[...new Set(features.map(q=>q.properties.name))]).sort((a,b)=>coupleGeoRegionName12(key,a).localeCompare(coupleGeoRegionName12(key,b),'zh-Hant'));
  if(key==='TW')selected=coupleTaiwanCountyKey13(selected,geo);
+ if(key==='JP'&&geo?.japanPrefectures)selected=japanPrefKey18(selected,geo);
  select.innerHTML='<option value="">只記錄國家／地區</option>'+options.map(n=>`<option value="${esc(n)}">${esc(coupleGeoRegionName12(key,n))}</option>`).join('');
  if(options.includes(selected))select.value=selected;
  select.disabled=!options.length;
  if(!options.length&&selected){const opt=document.createElement('option');opt.value=selected;opt.textContent=selected;select.append(opt);select.value=selected;select.disabled=false}
- const title=$('#coupleRegionTitle13');if(title)title.textContent=key==='TW'?'縣市（選填）':'行政區（選填）';
- const box=$('#coupleTownField13');if(box)box.hidden=key!=='TW';
+ const title=$('#coupleRegionTitle13');if(title)title.textContent=key==='TW'?'縣市（選填）':key==='JP'?'都道府縣（選填）':'行政區（選填）';
+ const box=$('#coupleTownField13');if(box){box.hidden=!['TW','JP'].includes(key);const label=$('#coupleTownTitle18');if(label)label.textContent=key==='JP'?'市區町村（選填）':'鄉鎮市區（選填）'}
  coupleTownOptions13(f,select.value,town);
 }
 function coupleTownOptions13(f,county,town=''){
  const select=f?.elements.townSelect;if(!select)return;
- const data=window.COUPLE_GEO12,features=countryInfo(coupleFormCountry11(f))?.code==='TW'?(data?.taiwanTownships?.features||[]).filter(q=>q.properties.county===county):[];
- select.innerHTML='<option value="">只記錄縣市</option>'+features.sort((a,b)=>a.properties.name.localeCompare(b.properties.name,'zh-Hant')).map(q=>`<option value="${esc(q.properties.code)}">${esc(q.properties.name)}</option>`).join('');
+ const data=window.COUPLE_GEO12,key=countryInfo(coupleFormCountry11(f))?.code,features=(key==='TW'?data?.taiwanTownships?.features:key==='JP'?data?.japanMunicipalities?.features:[])?.filter(q=>q.properties.county===county)||[];
+ select.innerHTML='<option value="">'+(key==='JP'?'只記錄都道府縣':'只記錄縣市')+'</option>'+features.sort((a,b)=>a.properties.name.localeCompare(b.properties.name,'zh-Hant')).map(q=>`<option value="${esc(q.properties.code)}">${esc(q.properties.name)}</option>`).join('');
  if(features.some(q=>q.properties.code===town))select.value=town;
  select.disabled=!features.length;
 }
@@ -883,6 +897,7 @@ function coupleSetPoint11(lat,lng,_zoom=false,location=null){
   coupleRegionOptions12(f,county,town?.properties.code||'');
   coupleMapStatus11(town?'已辨識：'+town.properties.countyName+' '+town.properties.name:county?'已辨識：'+coupleGeoRegionName12(key,county)+'，可再選鄉鎮市區。':'已找到位置，可自行選擇鄉鎮市區。');return;
  }
+ if(key==='JP'&&geo?.japanMunicipalities){const t=japanMunicipality18({lat,lng},geo),pref=t?.properties.county||coupleGeoRegion12({lat,lng},geo.regions.JP||[])||coupleSearchRegion12(key,location,geo.regions.JP||[]);coupleRegionOptions12(f,pref,t?.properties.code||'');coupleMapStatus11(t?'已辨識：'+japanAreaText18(t.properties):'已找到位置，可再指定市區町村。');return}
  const region=geo?(coupleGeoRegion12(couplePickerPoint11,geo.regions[key]||[])||coupleSearchRegion12(key,location,geo.regions[key]||[])):'';
  coupleRegionOptions12(f,region);
  coupleMapStatus11(region?'已辨識：'+coupleGeoRegionName12(key,region):'已找到位置；若未識別行政區，仍可自行選擇。');
@@ -891,14 +906,14 @@ function coupleClearPoint11(){couplePickerPoint11=null;coupleMapStatus11('可選
 function coupleRegionChanged12(){couplePickerPoint11=null;const f=$('#coupleForm10');coupleTownOptions13(f,f.elements.regionSelect.value);const selected=f.elements.regionSelect.selectedOptions?.[0]?.textContent;coupleMapStatus11(f.elements.regionSelect.value?'已選擇：'+selected:'只記錄國家／地區')}
 function coupleTownChanged13(){
  const f=$('#coupleForm10');if(!f)return;couplePickerPoint11=null;
- const town=coupleTownByCode13(f.elements.townSelect.value,window.COUPLE_GEO12);
- coupleMapStatus11(town?'已選擇：'+town.properties.countyName+' '+town.properties.name:'只記錄縣市');
+ const key=countryInfo(coupleFormCountry11(f))?.code,town=key==='JP'?japanMunicipalByCode18(f.elements.townSelect.value,window.COUPLE_GEO12):coupleTownByCode13(f.elements.townSelect.value,window.COUPLE_GEO12);
+ coupleMapStatus11(town?'已選擇：'+town.properties.countyName+' '+town.properties.name:key==='JP'?'只記錄都道府縣':'只記錄縣市');
 }
 function coupleCountryChanged11(){
  const f=$('#coupleForm10');if(!f)return;const custom=f.elements.countrySelect.value==='__other__';
  $('#coupleOtherCountry11').hidden=!custom;
  ++coupleSearchSerial11;$('#coupleResults11').replaceChildren();f.querySelector('[data-couple-search]').disabled=false;
- coupleClearPoint11();coupleRegionOptions12(f);
+ coupleClearPoint11();coupleRegionOptions12(f);if(countryInfo(coupleFormCountry11(f))?.code==='JP')loadJapan18().then(()=>{if($('#coupleForm10')===f&&countryInfo(coupleFormCountry11(f))?.code==='JP')coupleRegionOptions12(f,f.elements.regionSelect.value,f.elements.townSelect.value)}).catch(()=>coupleMapStatus11('日本細部圖資暫時無法載入'))
 }
 function initCouplePicker11(f,r){
  const apply=()=>{
@@ -911,6 +926,7 @@ function initCouplePicker11(f,r){
    if(town)coupleMapStatus11('已選擇：'+town.properties.countyName+' '+town.properties.name);else if(county)coupleMapStatus11('已選擇縣市，可再指定鄉鎮市區。');
    return;
   }
+  if(key==='JP'){if(!data?.japanMunicipalities){coupleRegionOptions12(f,r.region12||'');loadJapan18().then(apply).catch(()=>coupleMapStatus11('日本細部圖資暫時無法載入'));return}const town=japanMunicipality18(r,data),pref=town?.properties.county||japanPref18(r,data)||r.region12||'';coupleRegionOptions12(f,pref,town?.properties.code||r.jpTown18||'');if(validPoint(r))couplePickerPoint11={lat:r.lat,lng:r.lng};if(town)coupleMapStatus11('已選擇：'+japanAreaText18(town.properties));return}
   coupleRegionOptions12(f,r.region12||'');if(validPoint(r)){coupleSetPoint11(r.lat,r.lng);if(!f.elements.regionSelect.value&&r.region12){coupleRegionOptions12(f,r.region12);coupleMapStatus11('已選擇行政區')}}else if(r.region12)coupleMapStatus11('已選擇行政區')
  };
  if(window.COUPLE_GEO12)apply();else loadCoupleGeo12().then(apply).catch(()=>{if($('#coupleForm10')===f)coupleMapStatus11('行政區資料暫時無法載入，仍可儲存地點名稱。')});
@@ -922,6 +938,7 @@ async function searchCouplePlace11(){
  const seq=++coupleSearchSerial11,current=()=>seq===coupleSearchSerial11&&out.isConnected&&input.value.trim()===q&&coupleFormCountry11(f)===country;
  button.disabled=true;out.textContent='搜尋中…';
  try{
+  if(code==='JP'&&!window.COUPLE_GEO12?.japanMunicipalities){try{await loadJapan18()}catch{}if(!current())return}
   const point=coordinateInput(q);
   if(point){if(current()){coupleSetPoint11(point.lat,point.lng,true);if(point.name)input.value=point.name;out.replaceChildren()}return}
   if(code==='TW'&&window.COUPLE_GEO12?.taiwanTownships){
@@ -935,6 +952,7 @@ async function searchCouplePlace11(){
     return;
    }
   }
+  if(code==='JP'&&window.COUPLE_GEO12?.japanMunicipalities){let found=japanMunicipalMatches18(q,window.COUPLE_GEO12,f.elements.regionSelect.value);if(!found.length&&f.elements.regionSelect.value)found=japanMunicipalMatches18(q,window.COUPLE_GEO12);if(found.length){if(!current())return;out.replaceChildren();for(const town of found){const p=town.properties,b=document.createElement('button');b.type='button';b.className='place-result87';b.textContent=japanAreaText18(p);b.onclick=()=>{if(!current())return;couplePickerPoint11=null;coupleRegionOptions12(f,p.county,p.code);coupleMapStatus11('已選擇：'+japanAreaText18(p));out.replaceChildren()};out.append(b)}return}}
   let results=[];
   const terms=locationQueries(q);
   if(code==='JP'){
@@ -962,13 +980,13 @@ async function searchCouplePlace11(){
 }
 function coupleEditEntry10(id,seed=null){
  const p=shownCouple10(),old=id?coupleEntryForView10(id):null,k=old?.kind||path[1];if(!p||!coupleKinds10[k]||(id&&!old))return;
- const r=old?coupleEntryView10(old):{name:seed?.name||'',region12:seed?.region||(coupleWorldCountry12==='TW'?coupleWorldCounty13:''),town13:seed?.town||''},linked=!!(old&&coupleTrip10(old)),isPlace=k==='places';
+ const r=old?coupleEntryView10(old):{name:seed?.name||'',region12:seed?.region||(['TW','JP'].includes(coupleWorldCountry12)?coupleWorldCounty13:''),town13:seed?.country==='日本'?'':seed?.town||'',jpTown18:seed?.country==='日本'?seed?.town||'':''},linked=!!(old&&coupleTrip10(old)),isPlace=k==='places';
  let fields='';
  if(isPlace){
   const country=old?(coupleGeoCountryName12(window.COUPLE_GEO12?coupleGeoCountryKey12(r,window.COUPLE_GEO12):'')||coupleEntryCountry11(r)):seed?.country||coupleGeoCountryName12(coupleWorldCountry12)||path[2];
   fields=(linked?`<div class="couple-linked10"><b>${esc(r.name)}</b><small>${esc([dateDisplay10(r.date),r.place].filter(Boolean).join(' · '))}</small></div>`:'')+coupleCountrySelect11(country)+
    `<label for="coupleSearchInput11">${linked?'搜尋地點':'地點名稱'}</label><div class="line"><input id="coupleSearchInput11" class="search-place11" name="${linked?'lookup':'name'}" value="${esc(linked?(r.place||r.name):r.name||'')}" placeholder="例如：頭城、竹北、亀有" ${linked?'':'required'} maxlength="180" onkeydown="if(event.key==='Enter'){event.preventDefault();searchCouplePlace11()}" oninput="++coupleSearchSerial11;document.getElementById('coupleResults11').replaceChildren();this.form.querySelector('[data-couple-search]').disabled=false"><button type="button" class="add94" data-couple-search onclick="searchCouplePlace11()">搜尋</button></div>
-    <div id="coupleResults11" aria-live="polite"></div><label><span id="coupleRegionTitle13">行政區（選填）</span><select name="regionSelect" onchange="coupleRegionChanged12()"><option value="">只記錄國家／地區</option></select></label><label id="coupleTownField13" hidden>鄉鎮市區（選填）<select name="townSelect" onchange="coupleTownChanged13()" disabled><option value="">只記錄縣市</option></select></label><div class="couple-place-status11"><span id="couplePointStatus11" aria-live="polite">可選擇行政區，或搜尋地名帶入。</span></div>
+    <div id="coupleResults11" aria-live="polite"></div><label><span id="coupleRegionTitle13">行政區（選填）</span><select name="regionSelect" onchange="coupleRegionChanged12()"><option value="">只記錄國家／地區</option></select></label><label id="coupleTownField13" hidden><span id="coupleTownTitle18">鄉鎮市區（選填）</span><select name="townSelect" onchange="coupleTownChanged13()" disabled><option value="">只記錄縣市</option></select></label><div class="couple-place-status11"><span id="couplePointStatus11" aria-live="polite">可選擇行政區，或搜尋地名帶入。</span></div>
     <details ${r.note||(!linked&&r.date)?'open':''}><summary>日期與備註（選填）</summary>${linked?'':coupleField10('date','去過的日期',r.date||'','date','min="1900-01-01"')}<label>備註<textarea name="note" rows="2">${esc(r.note)}</textarea></label></details>`;
  }else if(k==='conflicts')fields=coupleField10('date','日期',r.date||todayLife(),'date','required min="1900-01-01"')+coupleField10('name','吵架原因',r.name||'','text','required maxlength="180"')+`<label>事情經過（選填）<textarea name="note" rows="4">${esc(r.note)}</textarea></label><label>後來怎麼解決（選填）<textarea name="resolution" rows="3">${esc(r.resolution)}</textarea></label>`;
  else fields=coupleField10('name',k==='first'?'第一次做的事':'名稱',r.name||'','text','required maxlength="180"')+coupleField10('date','日期',r.date||todayLife(),'date','required min="1900-01-01"')+coupleField10('place','地點（選填）',r.place||'','text','maxlength="200"')+`<label>備註（選填）<textarea name="note" rows="2">${esc(r.note)}</textarea></label>`;
@@ -983,6 +1001,8 @@ function coupleEditEntry10(id,seed=null){
    if(d.regionSelect)next.region12=d.regionSelect;else delete next.region12;
    const town=countryInfo(country)?.code==='TW'?coupleTownByCode13(d.townSelect,window.COUPLE_GEO12):null;
    if(town){next.town13=town.properties.code;next.region12=town.properties.county}else if(countryInfo(country)?.code==='TW'&&!window.COUPLE_GEO12?.taiwanTownships&&old?.town13&&country===coupleCountry11(old.country))next.town13=old.town13;else delete next.town13;
+   const jpTown=countryInfo(country)?.code==='JP'?japanMunicipalByCode18(d.townSelect,window.COUPLE_GEO12):null;
+   if(jpTown){next.jpTown18=jpTown.properties.code;next.region12=jpTown.properties.county}else if(countryInfo(country)?.code==='JP'&&!window.COUPLE_GEO12?.japanMunicipalities&&old?.jpTown18&&country===coupleCountry11(old.country)&&d.regionSelect===old.region12)next.jpTown18=old.jpTown18;else delete next.jpTown18;
    if(couplePickerPoint11){Object.assign(next,couplePickerPoint11)}else{delete next.lat;delete next.lng}
    /* Map selection is stored as an optional coordinate; the footprint display uses administrative areas. */
   }
@@ -1068,6 +1088,47 @@ function coupleGeoRegion12(row,features){
  if(validPoint(row)){const f=features.find(f=>coupleInsideFeature12(row,f));if(f)return f.properties.name}
  return features.some(f=>f.properties.name===row.region12)?row.region12:'';
 }
+
+let japanPromise18=null;
+function loadJapan18(){
+ const attach=()=>{if(window.COUPLE_GEO12&&window.COUPLE_JP18)Object.assign(window.COUPLE_GEO12,window.COUPLE_JP18);return window.COUPLE_JP18};
+ if(window.COUPLE_JP18)return Promise.resolve(attach());
+ if(!japanPromise18)japanPromise18=new Promise((resolve,reject)=>{
+  const el=document.createElement('script');el.src='./japan-map-data.js?v=10.8';el.async=true;
+  const t=setTimeout(()=>{el.remove();reject(Error('日本圖資載入逾時'))},20000);
+  el.onload=()=>{clearTimeout(t);window.COUPLE_JP18?resolve(attach()):reject(Error('日本圖資格式錯誤'))};
+  el.onerror=()=>{clearTimeout(t);el.remove();reject(Error('日本圖資載入失敗'))};document.head.append(el)
+ }).catch(e=>{japanPromise18=null;throw e});
+ return japanPromise18;
+}
+function japanNorm18(v){return String(v||'').normalize('NFKC').replace(/淺/g,'浅').replace(/龜/g,'亀').replace(/區/g,'区').replace(/縣/g,'県').replace(/廣/g,'広').replace(/澤/g,'沢').replace(/戶/g,'戸').replace(/濱/g,'浜').replace(/繩/g,'縄').replace(/靜/g,'静').replace(/兒/g,'児').replace(/驛|車站/g,'駅').replace(/[\s・·／/，,]+/g,'').toLowerCase()}
+const japanAliases18={'亀有':['13122'],'浅草':['13106'],'白子':['24207','12424'],'白子駅':['24207'],'鈴鹿':['24207'],'鳥羽':['24211'],'鳥羽駅':['24211'],'名古屋駅':['23105'],'名古屋車站':['23105']};
+function japanPrefKey18(v,data){
+ if(!v)return '';const raw=japanNorm18(v),keys=Object.keys(data?.japanPrefectures||{});return keys.find(k=>[k,data.japanPrefectures[k].name,jpNames12[k]].some(n=>japanNorm18(n)===raw))||'';
+}
+function japanMunicipalByCode18(code,data){return (data?.japanMunicipalities?.features||[]).find(f=>f.properties.code===String(code||''))}
+function japanMunicipalMatches18(q,data,pref=''){
+ const raw=japanNorm18(q);if(!raw)return [];
+ const short=v=>v.replace(/[市区町村]$/,'');
+ const alias=Array.isArray(japanAliases18[raw])?japanAliases18[raw]:[];
+ return (data?.japanMunicipalities?.features||[]).filter(f=>{
+  const p=f.properties,n=japanNorm18(p.name),c=japanNorm18(p.countyName),sn=japanNorm18(p.short);
+  return (!pref||p.county===pref)&&([n,short(n),c+n,c+short(n),sn,short(sn)].includes(raw)||alias.includes(p.code))
+ })
+}
+function japanMunicipality18(row,data){
+ const x=japanMunicipalByCode18(row.jpTown18,data);if(x)return x;
+ const features=data?.japanMunicipalities?.features||[];
+ if(validPoint(row)){const f=features.find(f=>coupleInsideFeature12(row,f));if(f)return f}
+ const pref=japanPrefKey18(row.region12,data);
+ for(const q of [row.name,row.place]){const a=japanMunicipalMatches18(q,data,pref);if(a.length===1)return a[0]}
+ return null
+}
+function japanPref18(row,data){
+ return japanMunicipality18(row,data)?.properties.county||japanPrefKey18(row.region12,data)||(validPoint(row)?coupleGeoRegion12(row,data?.regions.JP||[]):'')
+}
+function japanAreaText18(p){return p.countyName+' '+p.name}
+
 function coupleTownByCode13(code,data){return (data?.taiwanTownships?.features||[]).find(f=>f.properties.code===String(code||''))}
 function coupleTaiwanCountyKey13(name,data){
  const raw=String(name||'').replace(/臺/g,'台').trim(),counties=data?.taiwanCounties||{};
@@ -1101,6 +1162,7 @@ function coupleAreaLabel13(row){
  const data=window.COUPLE_GEO12;if(!data)return '';
  const key=coupleGeoCountryKey12(row,data);
  if(key==='TW'){const t=coupleGeoTown13(row,data);if(t)return t.properties.countyName+' '+t.properties.name;const c=coupleTaiwanCounty13(row,data);return c?coupleGeoRegionName12('TW',c):''}
+ if(key==='JP'&&data.japanMunicipalities){const t=japanMunicipality18(row,data);if(t)return japanAreaText18(t.properties);const p=japanPref18(row,data);return p?coupleGeoRegionName12('JP',p):''}
  const region=coupleGeoRegion12(row,data.regions[key]||[]);return region?coupleGeoRegionName12(key,region):'';
 }
 function coupleGeoIndex12(rows,data){
@@ -1111,47 +1173,71 @@ function coupleGeoIndex12(rows,data){
 function coupleWorldFit12(owner){
  owner.fitBounds([[-85,-179.9],[84,179.9]],{padding:[7,7],animate:false,maxZoom:2});
 }
+
+function coupleNavMenu18(countryOnly=false){
+ const ctx=map?._coupleCtx12;if(!ctx)return;
+ const key=ctx.selected,areas=key==='TW'?ctx.data.taiwanCounties:key==='JP'?ctx.data.japanPrefectures:null,regional=!countryOnly&&areas;
+ const keys=[...new Set([...ctx.byCountry.keys(),'TW','JP',...(key?[key]:[])])].filter(k=>ctx.data.countries.features.some(f=>f.properties.key===k)).sort((a,b)=>coupleGeoCountryName12(a).localeCompare(coupleGeoCountryName12(b),'zh-Hant'));
+ const item=(value,label,action,active)=>`<button type="button" class="settingrow map-nav-option18" data-key="${esc(value)}" onclick="${action}"><span class="grow">${esc(label)}</span>${active?'<span aria-label="已選取">✓</span>':'<span aria-hidden="true">›</span>'}</button>`;
+ const countryAction="closeD();coupleSelectCountry12(this.dataset.key)",areaAction="closeD();coupleFocusCounty13(this.dataset.key)";
+ const body=regional?item('',key==='TW'?'全台灣':'全日本',areaAction,!coupleWorldCounty13)+Object.entries(areas).sort((a,b)=>a[1].name.localeCompare(b[1].name,'zh-Hant')).map(([k,v])=>item(k,coupleGeoRegionName12(key,k),areaAction,k===coupleWorldCounty13)).join(''):item('','世界全圖',countryAction,!key)+keys.map(k=>item(k,coupleGeoCountryName12(k),countryAction,k===key)).join('');
+ modal(`<div class="handle84"></div><div class="line"><h2>${regional?'選擇地區':'選擇國家／地區'}</h2><button class="plain" aria-label="關閉" onclick="closeD()">✕</button></div>${regional?'<button class="settingrow map-nav-country18" onclick="coupleNavMenu18(true)">切換國家／地區 <span>›</span></button>':''}<input class="map-nav-search18" aria-label="搜尋地區" placeholder="搜尋" oninput="coupleFilterNav18(this.value)"><div class="panel compact map-nav-list18">${body}</div>`,'sheet84 map-nav-sheet18');
+}
+function coupleFilterNav18(q){const term=japanNorm18(q);document.querySelectorAll('.map-nav-option18').forEach(el=>el.hidden=!!term&&!japanNorm18(el.textContent).includes(term))}
+
 function coupleWorldControls12(ctx){
- const selected=ctx.selected,select=$('#coupleWorldSelect12'),count=$('#coupleWorldCount12'),hint=$('#coupleWorldHint12'),info=$('#coupleWorldInfo12'),unknown=$('#coupleWorldUnknown12'),reset=$('#coupleWorldReset12');
- const keys=[...new Set([...ctx.byCountry.keys(),...(selected?[selected]:[])])].sort((a,b)=>coupleGeoCountryName12(a).localeCompare(coupleGeoCountryName12(b),'zh-Hant'));
- select.innerHTML='<option value="">世界全圖</option>'+keys.map(k=>`<option value="${esc(k)}">${esc(coupleGeoCountryName12(k))}</option>`).join('');select.value=selected||'';
- count.textContent=selected?coupleGeoCountryName12(selected)+' · '+(ctx.byCountry.get(selected)||[]).length+' 個地方':ctx.byCountry.size+' 個國家／地區 · '+ctx.rows.length+' 個地方';
+ const selected=ctx.selected,count=$('#coupleWorldCount12'),hint=$('#coupleWorldHint12'),info=$('#coupleWorldInfo12'),unknown=$('#coupleWorldUnknown12'),reset=$('#coupleWorldReset12'),nav=$('#coupleMapNav18'),pending=$('#coupleTownUnassigned13');
+ const areas=selected==='TW'?ctx.data.taiwanCounties:selected==='JP'?ctx.data.japanPrefectures:null;const level=areas&&coupleWorldCounty13?coupleGeoRegionName12(selected,coupleWorldCounty13):'';
+ if(nav){nav.disabled=false;nav.textContent=selected?(coupleGeoCountryName12(selected)+(level?' › '+level:'')):'世界全圖'}
+ count.textContent=selected?((ctx.byCountry.get(selected)||[]).length+' 個地方'):ctx.byCountry.size+' 個國家／地區 · '+ctx.rows.length+' 個地方';
  hint.textContent=selected?'點選色塊查看足跡或新增地點':'點選國家查看地區';
- info.hidden=!selected;reset.hidden=!selected;unknown.hidden=!ctx.unknown.length;unknown.textContent='未分類 '+ctx.unknown.length;
- const nav=$('#coupleCountyNav13'),filter=$('#coupleCountyFilter13'),pending=$('#coupleTownUnassigned13');
- if(nav)nav.hidden=selected!=='TW';
- if(pending)pending.hidden=true;
- if(selected==='TW'&&ctx.data.taiwanTownships){
-  const towns=ctx.byCountry.get('TW')||[],unassigned=towns.filter(r=>!coupleGeoTown13(r,ctx.data)).length;
-  if(filter){
-   filter.innerHTML='<option value="">全台灣</option>'+Object.entries(ctx.data.taiwanCounties).sort((a,b)=>a[1].name.localeCompare(b[1].name,'zh-Hant')).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)}</option>`).join('');filter.value=coupleWorldCounty13;
-  }
-  if(coupleWorldCounty13){
-   const rs=towns.filter(r=>coupleTaiwanCounty13(r,ctx.data)===coupleWorldCounty13),visited=new Set(rs.map(r=>coupleGeoTown13(r,ctx.data)?.properties.code).filter(Boolean));
-   count.textContent=coupleGeoRegionName12('TW',coupleWorldCounty13)+' · '+visited.size+' 個鄉鎮市區';
-  }else count.textContent='台灣 · '+new Set(towns.map(r=>coupleGeoTown13(r,ctx.data)?.properties.code).filter(Boolean)).size+' 個鄉鎮市區';
-  hint.textContent='點選鄉鎮市區色塊';
-  if(pending){pending.hidden=!unassigned;pending.textContent='未指定鄉鎮 '+unassigned}
+ info.hidden=!selected;reset.hidden=!selected;unknown.hidden=!ctx.unknown.length;unknown.textContent='未分類 '+ctx.unknown.length;if(pending)pending.hidden=true;
+ if(areas){
+  const all=ctx.byCountry.get(selected)||[],town=selected==='TW'?coupleGeoTown13:japanMunicipality18,pref=selected==='TW'?coupleTaiwanCounty13:japanPref18,scope=coupleWorldCounty13?all.filter(r=>pref(r,ctx.data)===coupleWorldCounty13):all;
+  const visited=new Set(scope.map(r=>town(r,ctx.data)?.properties.code).filter(Boolean)),unassigned=scope.filter(r=>!town(r,ctx.data)).length;
+  count.textContent=visited.size+' 個'+(selected==='TW'?'鄉鎮市區':'市區町村');
+  hint.textContent=selected==='TW'?'點選鄉鎮市區色塊':coupleWorldCounty13?'點選市區町村色塊':'點選都道府縣查看市區町村';
+  if(pending){pending.hidden=!unassigned;pending.textContent='未指定'+(selected==='TW'?'鄉鎮':'市區町村')+' '+unassigned}
  }
 }
 function coupleFocusCounty13(county=''){
- const owner=map,ctx=owner?._coupleCtx12;if(!ctx||ctx.selected!=='TW')return;
- const area=ctx.data.taiwanCounties?.[county];coupleWorldCounty13=area?county:'';
- // Keep remote islands available, but fit the regular Taiwan island group for the overview.
- if(area){const [w,s,e,n]=area.bbox;owner.fitBounds([[s,w],[n,e]],{padding:[14,14],animate:false,maxZoom:12})}
- else owner.fitBounds([[21.75,117.8],[26.6,122.2]],{padding:[12,12],animate:false,maxZoom:9});
+ const owner=map,ctx=owner?._coupleCtx12;if(!ctx||!['TW','JP'].includes(ctx.selected))return;
+ const key=ctx.selected,areas=key==='TW'?ctx.data.taiwanCounties:ctx.data.japanPrefectures,area=areas?.[county];coupleWorldCounty13=area?county:'';
+ if(key==='JP'){japanDrawRegions18(ctx,owner,coupleWorldCounty13)}
+ owner.invalidateSize?.({pan:false,animate:false});
+ if(area){
+  // Tokyo's distant ocean islands are still selectable; initially focus the metropolitan area.
+  const [w,s,e,n]=key==='JP'&&county==='Tokyo'?[138.83,35.45,139.98,35.94]:area.bbox;
+  owner.fitBounds([[s,w],[n,e]],{padding:[14,14],animate:false,maxZoom:12})
+ }else if(key==='TW')owner.fitBounds([[21.75,117.8],[26.6,122.2]],{padding:[12,12],animate:false,maxZoom:9});
+ else owner.fitBounds([[24,122.7],[45.9,146.4]],{padding:[14,14],animate:false,maxZoom:9});
  coupleWorldControls12(ctx);
 }
-function coupleSelectCountry12(key=''){
+function japanDrawRegions18(ctx,owner,pref=''){
+ if(ctx.regionLayer){owner.removeLayer(ctx.regionLayer);ctx.regionLayer=null}
+ if(ctx.japanOverlay){owner.removeLayer(ctx.japanOverlay);ctx.japanOverlay=null}
+ const grouped=new Map();for(const r of ctx.byCountry.get('JP')||[]){const t=japanMunicipality18(r,ctx.data);if(t){const k=t.properties.code;grouped.set(k,[...(grouped.get(k)||[]),r])}}
+ const all=ctx.data.japanMunicipalities?.features||[],features=pref?all.filter(f=>f.properties.county===pref):[];
+ // Nationwide: draw prefectures plus only visited municipal polygons. Detailed boundaries load only for the selected prefecture.
+ ctx.regionLayer=L.geoJSON({type:'FeatureCollection',features:ctx.data.regions.JP||[]},{renderer:ctx.renderer,style:f=>({fillColor:coupleCountryColors12.unvisited,color:'#fffaf5',weight:1.0,fillOpacity:1,opacity:1}),onEachFeature:(f,l)=>l.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);coupleFocusCounty13(f.properties.name)})}).addTo(owner);
+ const overlay=pref?features:all.filter(f=>grouped.has(f.properties.code));
+ if(overlay.length)ctx.japanOverlay=L.geoJSON({type:'FeatureCollection',features:overlay},{renderer:ctx.renderer,interactive:!!pref,style:f=>({fillColor:grouped.has(f.properties.code)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:'#fffaf5',weight:.65,fillOpacity:1,opacity:1}),onEachFeature:(f,l)=>{if(pref)l.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);const p=f.properties;coupleSheet12(japanAreaText18(p),grouped.get(p.code)||[],'JP',p.county,p.code)})}}).addTo(owner)
+}
+
+async function coupleSelectCountry12(key=''){
  const owner=map,ctx=owner?._coupleCtx12;if(!ctx)return;
  const chosen=ctx.data.countries.features.find(f=>f.properties.key===key);
  if(!chosen)key='';
- if(key!=='TW'||coupleWorldCountry12!=='TW')coupleWorldCounty13='';
+ if(key!==coupleWorldCountry12||!['TW','JP'].includes(key))coupleWorldCounty13='';
  coupleWorldCountry12=key;ctx.selected=key;
  if(ctx.regionLayer){owner.removeLayer(ctx.regionLayer);ctx.regionLayer=null}
- ctx.countryLayer.setStyle(f=>({fillColor:key===f.properties.key?coupleCountryColors12.unvisited:ctx.byCountry.has(f.properties.key)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:coupleCountryColors12.border,weight:.85,fillOpacity:key==='TW'&&f.properties.key==='TW'?0:1,opacity:1}));
+ if(ctx.japanOverlay){owner.removeLayer(ctx.japanOverlay);ctx.japanOverlay=null}
+ ctx.countryLayer.setStyle(f=>({fillColor:key===f.properties.key?coupleCountryColors12.unvisited:ctx.byCountry.has(f.properties.key)?coupleCountryColors12.visited:coupleCountryColors12.unvisited,color:coupleCountryColors12.border,weight:.85,fillOpacity:['TW','JP'].includes(key)&&f.properties.key===key?0:1,opacity:1}));
  if(!key){coupleWorldFit12(owner);coupleWorldControls12(ctx);return}
  const rows=ctx.byCountry.get(key)||[];
+ if(key==='JP'){
+  try{if(!ctx.data.japanMunicipalities){const nav=$('#coupleMapNav18');if(nav)nav.textContent='日本 · 載入中…';await loadJapan18()}if(map!==owner||ctx.selected!=='JP')return;coupleFocusCounty13(coupleWorldCounty13)}catch(e){if(map===owner&&ctx.selected==='JP'){japanDrawRegions18(ctx,owner);owner.fitBounds([[24,122.7],[45.9,146.4]],{padding:[14,14],animate:false,maxZoom:9});coupleWorldControls12(ctx);$('#coupleWorldHint12').textContent='日本細部圖資無法載入，從地區切換重新選擇日本。'}}return
+ }
  if(key==='TW'&&ctx.data.taiwanTownships){
   const grouped=new Map();
   for(const row of rows){const town=coupleGeoTown13(row,ctx.data);if(town){const id=town.properties.code;grouped.set(id,[...(grouped.get(id)||[]),row])}}
@@ -1188,7 +1274,7 @@ async function coupleMap10(){
    ctx.countryByKey.set(f.properties.key,layer);
    layer.on('click',()=>coupleSelectCountry12(f.properties.key))
   }}).addTo(owner);
-  owner.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener noreferrer">台灣：國土測繪中心</a>');
+  owner.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener noreferrer">台灣：國土測繪中心</a> · <a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">日本：國土交通省・SmartNews</a>');
   if(coupleWorldCountry12)coupleSelectCountry12(coupleWorldCountry12);else coupleWorldControls12(ctx);
  }catch(e){console.warn('Footprint map:',e);if(map?._coupleCtx12){map.remove();map=null}failed()}
 }
